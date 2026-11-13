@@ -1,0 +1,67 @@
+% Exact unit neighbour vectors, shown in an orthographic projection.
+\begin{tikzpicture}[font=\small,line join=round]
+\begin{scope}[shift={(0.0,0)}]
+\node[font=\bfseries] at (0,2.55) {FCC};
+\node at (0,2.17) {layers $ABCABC\ldots$};
+\draw[gray!65,thin] (1.960425,-0.239745)--(1.499275,0.559239)--(-0.461150,0.798983)--(-1.960425,0.239745)--(-1.499275,-0.559239)--(0.461150,-0.798983)--cycle;
+\draw[patchred,thin] (-1.153233,-1.640577)--(0.807191,-1.880322)--(0.346042,-1.081339)--cycle;
+\draw[sphereblue,thin] (1.153233,1.640577)--(-0.807191,1.880322)--(-0.346042,1.081339)--cycle;
+\draw[gray!55,dashed] (1.960425,-0.239745)--(-1.960425,0.239745);
+\draw[gray!55,dashed] (1.499275,0.559239)--(-1.499275,-0.559239);
+\draw[gray!55,dashed] (-0.461150,0.798983)--(0.461150,-0.798983);
+\draw[gray!55,dashed] (1.153233,1.640577)--(-1.153233,-1.640577);
+\draw[gray!55,dashed] (-0.807191,1.880322)--(0.807191,-1.880322);
+\draw[gray!55,dashed] (-0.346042,1.081339)--(0.346042,-1.081339);
+\filldraw[fill=gray!70,draw=white,line width=.4pt] (1.960425,-0.239745) circle[radius=.087];
+\filldraw[fill=gray!70,draw=white,line width=.4pt] (1.499275,0.559239) circle[radius=.087];
+\filldraw[fill=gray!70,draw=white,line width=.4pt] (-0.461150,0.798983) circle[radius=.087];
+\filldraw[fill=gray!70,draw=white,line width=.4pt] (-1.960425,0.239745) circle[radius=.087];
+\filldraw[fill=gray!70,draw=white,line width=.4pt] (-1.499275,-0.559239) circle[radius=.087];
+\filldraw[fill=gray!70,draw=white,line width=.4pt] (0.461150,-0.798983) circle[radius=.087];
+\filldraw[fill=patchred,draw=white,line width=.4pt] (-1.153233,-1.640577) circle[radius=.087];
+\filldraw[fill=patchred,draw=white,line width=.4pt] (0.807191,-1.880322) circle[radius=.087];
+\filldraw[fill=patchred,draw=white,line width=.4pt] (0.346042,-1.081339) circle[radius=.087];
+\filldraw[fill=sphereblue,draw=white,line width=.4pt] (1.153233,1.640577) circle[radius=.087];
+\filldraw[fill=sphereblue,draw=white,line width=.4pt] (-0.807191,1.880322) circle[radius=.087];
+\filldraw[fill=sphereblue,draw=white,line width=.4pt] (-0.346042,1.081339) circle[radius=.087];
+\fill (0,0) circle[radius=.055];
+\node at (0,-2.20) {Six opposite pairs};
+\end{scope}
+\begin{scope}[shift={(6.6,0)}]
+\node[font=\bfseries] at (0,2.55) {HCP};
+\node at (0,2.17) {layers $ABAB\ldots$};
+\draw[gray!65,thin] (1.960425,-0.239745)--(1.499275,0.559239)--(-0.461150,0.798983)--(-1.960425,0.239745)--(-1.499275,-0.559239)--(0.461150,-0.798983)--cycle;
+\draw[patchred,thin] (1.153233,-1.427582)--(-0.807191,-1.187837)--(-0.346042,-1.986820)--cycle;
+\draw[sphereblue,thin] (1.153233,1.640577)--(-0.807191,1.880322)--(-0.346042,1.081339)--cycle;
+\draw[gray!55,dashed] (1.960425,-0.239745)--(-1.960425,0.239745);
+\draw[gray!55,dashed] (1.499275,0.559239)--(-1.499275,-0.559239);
+\draw[gray!55,dashed] (-0.461150,0.798983)--(0.461150,-0.798983);
+\draw[patchred!50,densely dotted] (0,0)--(-1.153233,-1.640577);
+\draw[patchred,line width=.65pt,fill=white] (-1.153233,-1.640577) circle[radius=.063];
+\draw[patchred!50,densely dotted] (0,0)--(0.807191,-1.880322);
+\draw[patchred,line width=.65pt,fill=white] (0.807191,-1.880322) circle[radius=.063];
+\draw[patchred!50,densely dotted] (0,0)--(0.346042,-1.081339);
+\draw[patchred,line width=.65pt,fill=white] (0.346042,-1.081339) circle[radius=.063];
+\draw[patchred!50,densely dotted] (0,0)--(-1.153233,1.427582);
+\draw[patchred,line width=.65pt,fill=white] (-1.153233,1.427582) circle[radius=.063];
+\draw[patchred!50,densely dotted] (0,0)--(0.807191,1.187837);
+\draw[patchred,line width=.65pt,fill=white] (0.807191,1.187837) circle[radius=.063];
+\draw[patchred!50,densely dotted] (0,0)--(0.346042,1.986820);
+\draw[patchred,line width=.65pt,fill=white] (0.346042,1.986820) circle[radius=.063];
+\filldraw[fill=gray!70,draw=white,line width=.4pt] (1.960425,-0.239745) circle[radius=.087];
+\filldraw[fill=gray!70,draw=white,line width=.4pt] (1.499275,0.559239) circle[radius=.087];
+\filldraw[fill=gray!70,draw=white,line width=.4pt] (-0.461150,0.798983) circle[radius=.087];
+\filldraw[fill=gray!70,draw=white,line width=.4pt] (-1.960425,0.239745) circle[radius=.087];
+\filldraw[fill=gray!70,draw=white,line width=.4pt] (-1.499275,-0.559239) circle[radius=.087];
+\filldraw[fill=gray!70,draw=white,line width=.4pt] (0.461150,-0.798983) circle[radius=.087];
+\filldraw[fill=patchred,draw=white,line width=.4pt] (1.153233,-1.427582) circle[radius=.087];
+\filldraw[fill=patchred,draw=white,line width=.4pt] (-0.807191,-1.187837) circle[radius=.087];
+\filldraw[fill=patchred,draw=white,line width=.4pt] (-0.346042,-1.986820) circle[radius=.087];
+\filldraw[fill=sphereblue,draw=white,line width=.4pt] (1.153233,1.640577) circle[radius=.087];
+\filldraw[fill=sphereblue,draw=white,line width=.4pt] (-0.807191,1.880322) circle[radius=.087];
+\filldraw[fill=sphereblue,draw=white,line width=.4pt] (-0.346042,1.081339) circle[radius=.087];
+\fill (0,0) circle[radius=.055];
+\node at (0,-2.20) {Three opposite pairs; six unpaired};
+\end{scope}
+\node[align=center,font=\footnotesize] at (3.3,-2.77) {\textcolor{sphereblue}{\rule{5pt}{5pt}} above \quad \textcolor{gray}{\rule{5pt}{5pt}} same layer \quad \textcolor{patchred}{\rule{5pt}{5pt}} below \quad $\circ$ absent opposite (HCP)};
+\end{tikzpicture}

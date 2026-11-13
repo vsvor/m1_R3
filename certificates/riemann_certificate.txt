@@ -1,0 +1,11 @@
+{
+  "cells": 10000,
+  "precision_bits": 192,
+  "D": "[1.91390769376741365043077909721664784608049661831544424032 +/- 5.16e-57]",
+  "q": "[0.522232967867093514531873769838084483474569496180253851609 +/- 2.66e-58]",
+  "density_lower_enclosure": "[0.099033425877797987750980868374880397809838733732040437 +/- 2.12e-55]",
+  "density_upper_enclosure": "[0.099033436098900783432567590423987856248337562785971834 +/- 1.40e-55]",
+  "target_exact": "990334/10000000",
+  "target_proved": true,
+  "remarks": "Enclosures use monotone left/right Riemann sums, not ordinary numerical quadrature."
+}

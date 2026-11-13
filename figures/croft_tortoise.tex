@@ -1,0 +1,41 @@
+% Original vector illustration of the defining geometry (no external image).
+\begin{tikzpicture}[font=\small]
+\pgfmathsetmacro{\croftx}{0.96553}
+\pgfmathsetmacro{\croftd}{1+\croftx}
+\pgfmathsetmacro{\croftv}{\croftx/sqrt(3)}
+\begin{scope}[scale=1.10]
+  \foreach \ang in {0,60,...,300}{
+    \draw[gray!40] (0,0)--(\ang:\croftd);
+  }
+  \foreach \cx/\cy in {0/0,1.96553/0,-1.96553/0,0.982765/1.702199,-0.982765/1.702199,0.982765/-1.702199,-0.982765/-1.702199}{
+    \begin{scope}[shift={(\cx,\cy)}]
+      \begin{scope}
+        \clip (30:\croftv)--(90:\croftv)--(150:\croftv)--(210:\croftv)--(270:\croftv)--(330:\croftv)--cycle;
+        \filldraw[fill=sphereblue!18,draw=sphereblue] (0,0) circle[radius=.5];
+      \end{scope}
+      \begin{scope}
+        \clip (0,0) circle[radius=.5];
+        \draw[sphereblue] (30:\croftv)--(90:\croftv)--(150:\croftv)--(210:\croftv)--(270:\croftv)--(330:\croftv)--cycle;
+      \end{scope}
+      \fill[sphereblue] (0,0) circle[radius=.025];
+    \end{scope}
+  }
+  \draw[<->] (0,-.66)--(\croftd,-.66) node[midway,below] {$1+x$};
+  \node at (0,-2.55) {Triangular arrangement};
+\end{scope}
+\begin{scope}[shift={(7,0)},scale=3.7]
+  \draw[gray,dashed] (0,0) circle[radius=.5];
+  \draw[patchred!60,dashed] (30:\croftv)--(90:\croftv)--(150:\croftv)--(210:\croftv)--(270:\croftv)--(330:\croftv)--cycle;
+  \begin{scope}
+    \clip (30:\croftv)--(90:\croftv)--(150:\croftv)--(210:\croftv)--(270:\croftv)--(330:\croftv)--cycle;
+    \filldraw[fill=sphereblue!18,draw=sphereblue,line width=.8pt] (0,0) circle[radius=.5];
+  \end{scope}
+  \begin{scope}
+    \clip (0,0) circle[radius=.5];
+    \draw[patchred,line width=1.2pt] (30:\croftv)--(90:\croftv)--(150:\croftv)--(210:\croftv)--(270:\croftv)--(330:\croftv)--cycle;
+  \end{scope}
+  \draw[<->] (-.482765,0)--(.482765,0) node[midway,above] {$x$};
+  \draw[->,gray] (0,0)--(120:.5) node[midway,left] {$\tfrac12$};
+  \node at (0,-.758) {One tortoise};
+\end{scope}
+\end{tikzpicture}

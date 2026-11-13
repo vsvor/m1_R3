@@ -1,0 +1,509 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Unit-distance avoidance in three dimensions: from a truncated ball to swept patches}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\intr}{int}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{1.5em}
+\definecolor{sphereblue}{HTML}{27647F}
+\definecolor{patchred}{HTML}{AD5025}
+\title{Unit-distance avoidance in three dimensions:\\from a truncated ball to swept patches}
+\author{Eva Belova, Vsevolod Voronov}\date{}
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+\begin{abstract}
+	In this note we show that the lower bound on the density of a measurable subset of \(\mathbb{R}^3\) containing no unit distances can be improved from $0.0987784736$ to $0.09903830$. The key idea is to use the HCP packing instead of FCC as the starting point. In this case, the asymmetric arrangement of neighbors makes it possible to augment the truncated balls.
+%In a hexagonal close packing, six of the twelve nearest-neighbour directions have no opposite neighbour. Cutting a ball of radius $1/2$ towards its neighbours therefore leaves room for six apices beyond the sphere. The convex hull with these apices gives a periodic unit-distance-avoiding set of density approximately $0.09903343094$. We enlarge this hull first by six auxiliary balls and then by a continuous family of balls on each apex axis. Twelve disjoint spherical caps certify a density greater than $0.0990344$. The continuously swept construction is strictly larger; its estimated density is $0.09903830$, for which we do not claim a numerical certificate.
+\end{abstract}
+
+\section{Introduction}
+A set $A\subset\R^3$ \emph{avoids distance one} if no two of its points are exactly one unit apart. Write $m_1(\R^3)$ for the supremum of the upper densities of measurable sets with this property, where the upper density is $\limsup_{L\to\infty}\vol(A\cap[-L,L]^3)/(2L)^3$. For a periodic set this limit exists and equals its volume fraction in a period cell. Throughout, $B(x,r)$ is the \emph{closed} Euclidean ball; we take interiors only when forming the periodic set.
+
+Croft's planar \emph{tortoise} construction~\cite{Croft} provides the model for the present approach. A tortoise is the intersection of an open disc of radius $1/2$ with an open regular hexagon whose distance between opposite sides is $x<1$. Its translates on a triangular lattice of nearest-centre distance $1+x$ avoid distance one: distances within a component are less than one, while the cuts separate neighbouring components by more than one. Optimizing $x$ gives $x\approx0.96553$ and density approximately $0.22936$; see also~\cite{ACMVZ}. Figure~\ref{fig:croft} illustrates the construction.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/croft_tortoise.tex}
+\caption{Croft's tortoise construction}\label{fig:croft}
+\end{figure}
+
+Payne and Coulson~\cite{PC} extended this idea to three dimensions by placing truncated balls at the centres of a face-centred cubic packing (FCC), obtaining density $\pi(2\sqrt{3/11}-1)/\sqrt2=0.0987784736\ldots$. The choice of centres has additional freedom in three dimensions. In the plane, the triangular lattice is, up to isometry and scaling, the unique densest lattice arrangement of congruent discs~\cite{Fuk}; it also attains the optimal density among all congruent-disc packings. Here uniqueness refers to the lattice arrangement, since unrestricted infinite packings can be modified on a set of zero density without changing their asymptotic density. In $\R^3$, even periodic densest congruent-sphere packings are not unique: FCC and hexagonal close packing (HCP) both attain density $\pi/\sqrt{18}$, with layer sequences $ABCABC\ldots$ and $ABAB\ldots$, respectively~\cite{Hales}.
+
+This freedom changes the local symmetry. In FCC the twelve nearest-neighbour directions occur in opposite pairs. In HCP the six horizontal directions are paired, but none of the six interlayer directions has an opposite neighbour. Thus the HCP neighbour configuration is not centrally symmetric. A cut towards an unpaired neighbour permits an extension on the opposite side of the ball, while the cut continues to separate the two components. These six unpaired directions are the geometric resource used below. Figure~\ref{fig:fcc-hcp} compares the two neighbour configurations.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fcc_hcp_neighbours.tex}
+\caption{FCC and HCP packings}\label{fig:fcc-hcp}
+\end{figure}
+
+Upper bounds use different tools: Bachoc, Passuello and Thiery~\cite{BPT} combine an analytic relaxation with finite unit-distance graphs, while DeCorte, de Oliveira Filho and Vallentin~\cite{DOV} formulate the density problem through completely positive functions. These approaches provide context for the extremal problem; the present paper concerns an explicit lower-bound construction and makes no claim of optimality.
+
+We use the same HCP centres for four nested bodies:
+\[
+ K\subset H\subsetneq F_0\subsetneq F_*.
+\]
+Here $K$ is the truncated ball; $H$ is its convex hull with six apices; $F_0$ adds six balls of a single radius before convexification; and $F_*$ allows the ball centres to sweep continuously to the apices. We prove that the interiors of the resulting components avoid distance one and that $m_1(\R^3)>0.0990344$. The estimated gain from the final sweep is reported separately from this certified bound.
+
+\begin{theorem}\label{thm:main}
+There are compact convex bodies $H\subsetneq F_0\subsetneq F_*$ whose reflected placements on the two HCP sublattices have interiors avoiding distance one. Their densities satisfy
+\[
+ 0.09903342587779798<d(H)<0.09903343609890079,
+ \qquad d(F_*)>d(F_0)>0.0990344.
+\]
+In particular, $m_1(\R^3)>0.0990344$.
+\end{theorem}
+The bodies and the density functional $d$ are defined below. The placement lemma, the hull enclosure, the twelve-cap estimate and Proposition~\ref{prop:sweep-strict} together prove Theorem~\ref{thm:main}. The value $0.09903830$ for the swept body is an exploratory estimate, not part of the theorem.
+
+\section{HCP centres and the placement rule}\label{sec:placement}
+Set
+\begin{equation}\label{eq:parameters}
+ R=\tfrac12,\quad q=\sqrt{3/11},\quad a=7q/8,\quad D=1+2a,
+ \qquad c=5/6,\quad \kappa=\sqrt{1-c^2}=\sqrt{11}/6.
+\end{equation}
+The nearest-centre distance is $D$, the cutting planes are at distance $a$ from their centre, and the apices will be at distance $q>R$. Write
+\[
+ e_1=(D,0,0),\quad e_2=(D/2,\sqrt3D/2,0),\quad h=D\sqrt{2/3},\quad
+ \tau=(e_1+e_2)/3+(0,0,h).
+\]
+The centres are $\Lambda\cup(\Lambda+\tau)$, where $\Lambda=\Z e_1+\Z e_2+\Z(0,0,2h)$. At a centre in $\Lambda$ the twelve unit vectors pointing to its nearest neighbours form the set $U=\{b_j\}\cup\{u_{j,\sigma}\}$, with
+\begin{align*}
+ b_j&=(\cos(j\pi/3),\sin(j\pi/3),0), &&0\le j<6,\\
+ u_{j,\sigma}&=(\cos\phi_j/\sqrt3,\sin\phi_j/\sqrt3,\sigma\sqrt{2/3}),
+ &\phi_j&=\pi/6+2j\pi/3,\quad 0\le j<3,\quad \sigma=\pm1.
+\end{align*}
+The outward apex directions are $W=\{-u_{j,\sigma}\}$: in particular, $-w\in U$ for all $w\in W$. At the other type of centre, both direction sets are reflected through the origin. Direct scalar products give
+\begin{equation}\label{eq:dots}
+ \max_{v\in U}\langle w,v\rangle=c\quad(w\in W),\qquad
+ -c\le \langle w,w'\rangle\le\tfrac12\quad(w\ne w'\in W).
+\end{equation}
+For each $w$, exactly two $v\in U$ attain $c$; all other $v\in U$ have $\langle v,w\rangle\le1/2$. Define the common cutting polytope and the truncated ball by
+\begin{equation}\label{eq:K}
+ P=\bigcap_{v\in U}\{x:\langle v,x\rangle\le a\},\qquad K=B(0,R)\cap P.
+\end{equation}
+
+\begin{lemma}[HCP placement]\label{lem:placement}
+Let $J\subset P\cap B(0,q)$ be a convex body of diameter at most one. Then
+\begin{equation}\label{eq:set}
+ \mathcal A(J)=\bigcup_{\lambda\in\Lambda}(\lambda+\intr J)
+ \;\cup\!\bigcup_{\lambda\in\Lambda}(\lambda+\tau-\intr J)
+\end{equation}
+is an open periodic set avoiding distance one, and its density is
+\begin{equation}\label{eq:density}
+ d(J):=\delta(\mathcal A(J))=\frac{\sqrt2}{D^3}\,\vol(J).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Within a component all distances are strictly less than one: if two interior points attained the diameter one, we could move one of them a little farther away. For nearest centres $z,z+Dv$, the cuts with normals $v$ and $-v$ at the respective centres give $\langle v,y-x\rangle>D-2a=1$ for points in the two interiors.
+
+All remaining centre pairs are at distance at least $\sqrt2D$. Indeed, in units of $D^2$, the squared distances in one layer are $i^2+ij+j^2$, whose positive values start with 1 and 3. In adjacent layers they are $i^2+ij+j^2+i+j+1$, positive integers; thus every value other than 1 is at least 2. Layers two or more apart have vertical separation at least $2h>\sqrt2D$. Consequently all distances between non-nearest components are at least $\sqrt2D-2q>1$. Finally, each period cell has volume $\sqrt2D^3$ and contains two centre representatives. Convex body boundaries have zero volume, which gives~\eqref{eq:density}.
+\end{proof}
+
+\section{The simple construction: a convex hull with six apices}\label{sec:hull}
+Set $p_w=qw$ and
+\begin{equation}\label{eq:H}
+ H=\conv\bigl(K\cup\{p_w:w\in W\}\bigr).
+\end{equation}
+\begin{proposition}\label{prop:hull-body}
+The body $H$ is contained in $P\cap B(0,q)$ and has diameter at most one. Its HCP placement therefore avoids distance one.
+\end{proposition}
+\begin{proof}
+The six apices lie strictly inside $P$, since $cq<a$. For $x\in K$ the cut with normal $-w$ gives $\langle x,w\rangle\ge-a$. Consequently
+\[
+ |x-p_w|^2\le R^2+2aq+q^2=1,\qquad
+ |p_w-p_{w'}|^2\le (2+2c)q^2=1.
+\]
+Points of $K$ are already at distance at most $2R=1$. Convexification does not increase diameter: if $x=\sum_i s_i x_i$ and $y=\sum_j t_jy_j$ are convex combinations, then $|x-y|\le\sum_{ij}s_it_j|x_i-y_j|$. Both $K$ and the apices belong to $B(0,q)$, and convexity preserves this containment and containment in $P$. Thus $H$ satisfies Lemma~\ref{lem:placement}.
+\end{proof}
+Figure~\ref{fig:hull} shows where the hull changes the boundary of $K$.
+
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.95\linewidth]{figures/truncated_and_hull.pdf}
+ \caption{The truncated ball $K$ and the hull $H$ in the same orientation. The twelve cuts face HCP neighbours; the six apices project in the opposite directions to the six interlayer neighbours. The hull introduces ruled surface patches between each apex and the visible boundary of $K$.}\label{fig:hull}
+\end{figure}
+
+\subsection{Exact volume and a certified enclosure}
+The angle between distinct neighbour directions is at least $\pi/3$. Since $\beta:=\arccos(a/R)<\pi/6$, the twelve removed caps are disjoint. A cap of height $l$ on a sphere of radius $R$ has volume $\pi l^2(R-l/3)$, so
+\begin{equation}\label{eq:volK}
+ \vol(K)=\tfrac43\pi R^3-12\pi(R-a)^2\bigl(R-(R-a)/3\bigr)
+ =\pi(3a-4a^3-5/6).
+\end{equation}
+Each pair of apices has midpoint in $\intr K$: it is inside $P$, and its norm is at most $\sqrt3q/2<R$. Thus $H$ is the union of the six one-apex hulls, disjoint outside $K$. Indeed, in a convex combination containing two apices one can replace equal weights of the pair by weight on their midpoint, eliminating at least one apex. If a point outside $K$ belonged to two one-apex hulls, a plane strictly separating it from $K$ would also separate both apices from $K$, which is impossible for their midpoint. By HCP symmetry all six contributions are equal; write $\vol(H)=\vol(K)+6\Delta$.
+
+To compute $\Delta$, fix $w\in W$ and put $z=\langle n,w\rangle$ for a spherical normal $n$. No flat face of $K$ is visible from $qw$, because $qw\in\intr P$. On its spherical boundary the contribution to the volume is $R^2(qz-R)\,d\Omega/3$ wherever $z>z_0:=R/q$; this is the volume of the cone from $qw$ to the visible surface element. Two of the removed caps intersect the visible region. To see this, put $\alpha=\arccos c$, $\theta=\arccos z_0$; the parameters give $0<\alpha-\beta<\theta$ and $\theta+\beta<\pi/3$. Only the two directions with $\langle v,w\rangle=c$ can therefore contribute. For either of them the azimuthal width of the removed region at level $z$ is $2\phi(z)$, where
+\[
+ z_1=\cos(\alpha-\beta),\qquad
+ \phi(z)=\arccos\!\left(\frac{a/R-cz}{\kappa\sqrt{1-z^2}}\right),\qquad z_0\le z\le z_1.
+\]
+Integration of the full visible cap, followed by subtraction of the two lenses, gives
+\begin{equation}\label{eq:delta}
+ \Delta=\frac{\pi R^2(q-R)^2}{3q}
+ -\frac{4R^2}{3}\int_{z_0}^{z_1}\phi(z)(qz-R)\,dz.
+\end{equation}
+This formula also gives a one-sided numerical check. The arccosine argument has derivative of the sign of $(a/R)z-c>0$ on the integration interval, so $\phi$ decreases. Divide $[z_0,z_1]$ into $10\,000$ equal intervals. On each interval $[x,y]$, upper and lower sums use $\phi(x)$ and $\phi(y)$, respectively, with the exact nonnegative weight $(y-x)(q(x+y)/2-R)$. Evaluating the two sums with outward-rounded interval arithmetic yields
+\begin{equation}\label{eq:hullcert}
+ 0.09903342587779798< d(H)<0.09903343609890079.
+\end{equation}
+A numerical evaluation of~\eqref{eq:delta} gives $d(H)\approx0.09903343094478921$. It is the enclosure~\eqref{eq:hullcert} that we use below.
+
+\section{An intermediate construction: twelve spherical caps}
+\label{sec:fixed-caps}
+Before sweeping a whole family of balls, one can obtain a certified gain by
+adding just one ball in each of the six apex directions.  Set
+\[
+ t_0=\frac9{25},\qquad
+ r=1-\sqrt{q^2+t_0^2+2cqt_0},\qquad
+ F_0=\operatorname{conv}\!\left(H\cup
+        \bigcup_{w\in W}B(t_0w,r)\right).
+\]
+Here and below $h_X(n)=\sup_{x\in X}n\cdot x$ for a unit vector $n$.
+All balls in this definition are closed; their interiors suffice for the
+volume lower bound.
+
+\begin{proposition}\label{prop:fixed-caps}
+The body $F_0$ is contained in $P\cap B(0,q)$, has diameter at most one, and satisfies $d(F_0)>0.0990344$.
+\end{proposition}
+\begin{proof}
+First we check the containment and diameter bounds. In fact, for $x\in K$, the cut with
+normal $-w$ gives $|x-t_0w|^2\le R^2+t_0^2+2at_0$.  Each apex
+is at distance at most $1-r$ from $t_0w$ because
+$w\cdot w'\ge-c$.  The remaining sufficient inequalities are
+\[
+ \sqrt{R^2+t_0^2+2at_0}+r<1,\quad
+ t_0\sqrt{2+2c}+2r<1,\quad ct_0+r<a,\quad t_0+r<q .
+\]
+The four positive margins exceed $0.0041,0.0025,0.0029,0.0082$,
+respectively, by direct substitution.  Thus convexification preserves
+both containment and the diameter bound.  The HCP placement rule
+therefore applies to $F_0$.
+
+We now exhibit twelve disjoint parts of the added balls which lie
+outside $H$.  Fix $w\in W$ and either of the two directions $v\in U$
+with $w\cdot v=c$.  Write
+\[
+ b=\sqrt{R^2-a^2},\quad
+ A=a-qc,\quad B=q\kappa-b,\quad N=\sqrt{A^2+B^2}.
+\]
+A unit vector normal to a common supporting plane at the apex
+and the rim of the $v$-cut is
+\[
+ z=\frac{w-cv}{\kappa},\qquad
+ n=\frac{Bv+Az}{N}=\alpha v+\beta w,\qquad
+ \alpha=\frac{B-Ac/\kappa}{N},\quad \beta=\frac{A}{\kappa N}.
+\]
+To see why this plane bounds $H$, put $y=av+bz$.  We have
+$|y|=R$.  Both coefficients of
+$n=(B-aA/b)v/N+Ay/(Nb)$ are positive, so $n\cdot x\le n\cdot y$
+for every $x\in K$.  But if $C=n\cdot w=(cB+\kappa A)/N$, then
+\[
+ n\cdot y=\frac{aB+bA}{N}=qC .
+\]
+Also $\alpha,\beta>0$, $v\cdot w'\le c$ and $w\cdot w'\le1$
+for all $w'\in W$, whence $n\cdot qw'\le qC$.  Since equality holds
+at $qw$, this proves $h_H(n)=qC$.
+
+The point $y$ is on the rim of the cut with normal $v$; the twelve original caps have disjoint closures on the sphere, so $y\in K$.
+
+In $B^\circ(t_0w,r)$ the cap $n\cdot x>qC$ consequently lies
+outside $H$.  Its height and volume are
+\[
+ d_0=r-(q-t_0)C,\qquad V_{\rm cap}=\pi d_0^2(r-d_0/3).
+\]
+The six balls are pairwise disjoint: the angle between distinct apex
+directions is at least $\pi/3$ and $t_0>2r$.  Within one ball the two cut
+directions satisfy $v_1\cdot v_2=1/2$, so their corresponding unit
+normals satisfy
+\[
+ n_1\cdot n_2=\eta=\tfrac12\alpha^2+2c\alpha\beta+\beta^2.
+\]
+Now $r-d_0>0$ and $(r-d_0)^2>r^2(1+\eta)/2$.  The two caps are
+therefore disjoint: a common point $x$ would satisfy
+$(x-t_0w)\cdot(n_1+n_2)>2(r-d_0)>r|n_1+n_2|$.
+
+For clarity, the following conservative rational enclosures suffice for
+the sign and volume checks.  They follow by interval substitution in
+the displayed radical formulas (square positive endpoints to enclose
+each square root):
+\[
+\begin{gathered}
+ A>0.0217,\quad B>0.0857,\quad Bb-Aa>0.0074,\quad
+ \alpha>0.5983,\quad\beta>0.4451,\\
+ 0.1540289<r<0.1540290,\qquad
+ 0.00092537<d_0<0.00092538,\\
+ (r-d_0)^2-r^2(1+\eta)/2>0.00183 .
+\end{gathered}
+\]
+In particular all twelve caps have positive volume.  Using
+$D<1.91391$, $\pi>3.14$ and $\sqrt2>1.41421$, we have
+\[
+ \frac{12\sqrt2}{D^3}\pi d_0^2(r-d_0/3)
+ >
+ \frac{12(1.41421)(3.14)(0.00092537)^2
+ (0.1540289-0.00092538/3)}{(1.91391)^3}
+ >10^{-6}.
+\]
+Figure~\ref{fig:caps} shows what this calculation counts. Only these twelve disjoint caps have been counted, although $F_0$ may
+add volume elsewhere as well.  Thus the HCP set with component $F_0$
+has density greater than $0.0990334+10^{-6}=0.0990344$.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.94\linewidth]{figures/fixed_caps.pdf}
+ \caption{Left: the two spherical caps counted on one auxiliary ball, viewed along the bisector of their supporting normals. Right: a section of one cap; horizontal lengths are divided by the half-chord $\sqrt{2rd_0-d_0^2}$ and heights by $d_0$, so the axes have different scales. These caps certify volume outside $H$; their spherical faces need not all remain exposed on $F_0$.}\label{fig:caps}
+\end{figure}
+
+\section{The swept-ball construction}\label{sec:sweeps}
+The six auxiliary balls can be replaced by a continuum of balls along each
+apex direction. At a prescribed centre $sw$, the six apices themselves
+specify the largest possible radius: for $0\le s\le q$ and $w\in W$,
+\begin{equation}\label{eq:sweep-radius}
+ L(s):=\max_{v\in W}\|sw-qv\|=\sqrt{q^2+s^2+2cqs},
+ \qquad \rho(s):=1-L(s),\qquad c=\tfrac56.
+\end{equation}
+Indeed, the minimum of $\langle w,v\rangle$ over $v\in W$ is $-c$.
+A ball centred at $sw$ is within distance one of each apex at every one of
+its points exactly when its radius is at most $\rho(s)$. At $s=t_0=9/25$
+this gives the fixed auxiliary ball of the preceding construction. Define
+\begin{equation}\label{eq:swept-component}
+ E_w=\bigcup_{0\le s\le q}B(sw,\rho(s)),\qquad
+ G=\conv\!\left(K\cup\bigcup_{w\in W}E_w\right),\qquad F_*=G\cap P.
+\end{equation}
+Since $L(q)=1$, each sweep starts with $B(0,1-q)$ and ends at the single
+point $qw$. The final intersection is necessary: $1-q>a$, so the initial
+ball crosses the separating planes. In particular, the construction takes
+the convex hull \emph{before} clipping to $P$.
+
+\begin{proposition}\label{prop:sweep-body}
+Each $E_w$ is compact, convex, and contained in $B(0,q)$. The component
+$F_*$ has diameter at most one and is contained in $P\cap B(0,q)$.
+Consequently its periodic placement by the HCP rule avoids distance one
+when the interiors of the components are used.
+\end{proposition}
+\begin{proof}
+Write $\kappa=\sqrt{1-c^2}=\sqrt{11}/6$. The identities
+\[
+ \rho'(s)=-\frac{s+cq}{L(s)},\qquad
+ \rho''(s)=-\frac{q^2\kappa^2}{L(s)^3}<0
+\]
+show that $\rho$ is concave. A convex combination of points of two
+generating balls belongs to the ball at the corresponding convex
+combination of their centre parameters; hence $E_w$ is convex. The map
+$(s,z)\mapsto sw+\rho(s)z$ from $[0,q]\times B(0,1)$ proves compactness.
+As $L(s)>s+cq$, the function $s+\rho(s)$ increases to $q$; this gives the
+claimed containment for every generating ball.
+
+The individual radii in \eqref{eq:sweep-radius} were chosen using the
+apices. We must also check the distance between \emph{two moving balls}.
+Define $f(s,t)=\sqrt{s^2+t^2+2cst}$, so $\|sw-tv\|\le f(s,t)$ for
+$w,v\in W$. On $(0,q]^2$,
+\[
+ \frac{\partial^2 f}{\partial s\,\partial t}
+ =-\frac{(1-c^2)st}{(s^2+t^2+2cst)^{3/2}}\le0.
+\]
+Integration over $[s,q]\times[t,q]$ gives
+$f(s,t)+f(q,q)\le f(s,q)+f(q,t)$, also at $s=0$ or $t=0$ by continuity.
+Since $f(q,q)=1$ and $f(s,q)=L(s)$, this is exactly the estimate
+\begin{equation}\label{eq:sweep-compatible}
+ \|sw-tv\|+\rho(s)+\rho(t)\le1.
+\end{equation}
+For a point $x\in K$, the cut with normal $-w$ gives
+$\langle x,w\rangle\ge-a$. Thus $\|x-sw\|^2\le R^2+s^2+2as$.
+With $R=1/2$, $q^2=3/11$ and $a=7q/8$ one obtains
+\[
+ L(s)^2-(R^2+s^2+2as)=\frac{q(q-s)}{12}\ge0.
+\]
+Hence $\|x-sw\|+\rho(s)\le1$. Together with $\diam K\le1$, this bounds
+all pairs of generators of $G$. Convexification preserves both the
+diameter bound and containment in $B(0,q)$, and intersecting with $P$
+gives the two claimed properties of $F_*$. The HCP separation argument
+then applies without change.
+\end{proof}
+
+\subsection{The patches and their meridian}
+The spherical surfaces of the generating balls should be distinguished
+from the envelope that they trace (Figure~\ref{fig:meridian}). To describe the latter, take a unit normal $n$ and put
+$m=\langle n,w\rangle$ and $m_1=\sqrt{(1+c)/2}=\sqrt{11/12}$.
+The support of a ball in the direction $n$ gives
+$h_{E_w}(n)=\max_{0\le s\le q}\{sm+\rho(s)\}$. The derivative of the
+maximized expression is $m-(s+cq)/L(s)$; the second term increases from
+$c$ to $m_1$. Solving for the unique maximizing $s$ gives
+\begin{equation}\label{eq:support}
+ h_{E_w}(n)=
+ \begin{cases}
+  1-q,&-1\le m\le c,\\
+  1-q\bigl(cm+\kappa\sqrt{1-m^2}\bigr),& c\le m\le m_1,\\
+  qm,&m_1\le m\le1.
+ \end{cases}
+\end{equation}
+The exposed point is $(1-q)n$ in the first range and $qw$ in the last.
+For $c<m<m_1$, it is
+\begin{equation}\label{eq:sweep-point}
+ p(n)=s_*(m)w+\rho(s_*(m))n,\qquad
+ s_*(m)=q\left(\frac{\kappa m}{\sqrt{1-m^2}}-c\right).
+\end{equation}
+
+Write $x=\xi w+y$, with $y\perp w$, and $\eta=\|y\|$. Set
+$r_{\rm in}=1-q$. In a meridian plane the upper profile of $E_w$ is
+\begin{equation}\label{eq:sweep-profile}
+ \psi(\xi)=\begin{cases}
+ \sqrt{r_{\rm in}^2-\xi^2},&-r_{\rm in}\le\xi\le cr_{\rm in},\\
+ \sqrt{1-(\xi+cq)^2}-q\kappa,&cr_{\rm in}\le\xi\le q.
+ \end{cases}
+\end{equation}
+Indeed, in the middle range of \eqref{eq:support}, the axial and radial
+coordinates of \eqref{eq:sweep-point} simplify to
+$(m-cq,\sqrt{1-m^2}-q\kappa)$. They run along the unit-circle arc
+\[
+ (\xi+cq)^2+(\eta+q\kappa)^2=1
+\]
+from $(cr_{\rm in},\kappa r_{\rm in})$ to $(q,0)$. At the first point
+this arc is tangent to the initial sphere. The solid is obtained by
+revolving $0\le\eta\le\psi(\xi)$ about the $\xi$-axis. Accordingly the
+new exposed part of an individual sweep is a portion of a spindle torus,
+rather than a spherical cap. In $F_*$ only the patches exposed after
+convexification and clipping remain; connecting faces and plane cuts can
+also occur. In particular, \eqref{eq:support} describes $E_w$, not $F_*$. Figure~\ref{fig:swept} shows the patches that survive in the final component.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=10cm,y=10cm,>=stealth,font=\small]
+ \pgfmathsetmacro{\qval}{sqrt(3/11)}\pgfmathsetmacro{\initrad}{1-\qval}
+ \pgfmathsetmacro{\cval}{5/6}\pgfmathsetmacro{\kval}{sqrt(11)/6}
+ \pgfmathsetmacro{\joinx}{\cval*\initrad}\pgfmathsetmacro{\joiny}{\kval*\initrad}
+ \pgfmathsetmacro{\anginit}{acos(\cval)}\pgfmathsetmacro{\angtip}{acos(\qval*(1+\cval))}
+ \path[fill=sphereblue!6] (-\initrad,0) arc[start angle=180,end angle=\anginit,radius=\initrad]
+    arc[start angle=\anginit,end angle=\angtip,radius=1] --cycle;
+ \draw[sphereblue!60,dashed,thin] (\joinx,\joiny) arc[start angle=\anginit,end angle=0,radius=\initrad];
+ \foreach \s in {0.23,0.39}{
+   \pgfmathsetmacro{\rad}{1-sqrt(\qval*\qval+\s*\s+2*\cval*\qval*\s)}
+   \draw[gray!68,thin] (\s+\rad,0) arc[start angle=0,end angle=180,radius=\rad];
+   \fill[gray] (\s,0) circle[radius=.0018];}
+ \draw[->,black!55] (-.52,0)--(.58,0) node[right] {$\xi$};
+ \draw[->,black!55] (0,-.013)--(0,.515) node[above] {$\eta$};
+ \draw[sphereblue,line width=1.1pt] (-\initrad,0) arc[start angle=180,end angle=\anginit,radius=\initrad];
+ \draw[patchred,line width=1.4pt] (\joinx,\joiny) arc[start angle=\anginit,end angle=\angtip,radius=1];
+ \fill[patchred] (\joinx,\joiny) circle[radius=.003];
+ \fill[black] (\qval,0) circle[radius=.003];
+ \node[below] at (-\initrad,-.004) {$-r_{\rm in}$};\node[below] at (0,-.004) {$0$};
+ \node[below] at (\qval,-.004) {$q$};
+ \node[above,sphereblue] at (-.237,.428) {initial sphere};
+ \draw[patchred,<-] (.47,.164) -- (.535,.305) node[right,align=left] {unit-circle\\arc};
+\end{tikzpicture}
+\caption{One sweep before convexification and clipping. Rotating the upper meridian about the $\xi$-axis produces $E_w$. Grey semicircles are generating balls at $s=0.23$ and $s=0.39$; the dashed line continues the initial sphere beneath the envelope. Axes have the same scale.}\label{fig:meridian}
+\end{figure}
+
+
+\subsection{Why sweeping increases the volume strictly}
+\begin{proposition}\label{prop:sweep-strict}
+The swept construction strictly enlarges the fixed-ball convex hull:
+$F_0\subsetneq F_*$ and $\vol(F_0)<\vol(F_*)$.
+\end{proposition}
+\begin{proof}
+The generators of $F_0$ occur in \eqref{eq:swept-component} and lie in
+$P$, proving the inclusion. Fix $w\in W$ and choose $v\in U$ with
+$\langle v,w\rangle=c$. We exhibit an exposed point outside $F_0$ that
+survives the final clipping. Set
+\[
+ n=\frac{v+\tfrac34 w}{\|v+\tfrac34 w\|},\qquad
+ m=\langle n,w\rangle=\frac{19}{9\sqrt5},\qquad
+ \mu=\langle n,v\rangle=\frac{13}{6\sqrt5}.
+\]
+Since $\langle v,w'\rangle\le c$ and $\langle w,w'\rangle\le1$ for
+all $w'\in W$, the direction $w$ maximizes $\langle n,w'\rangle$.
+It follows that
+\[
+ h_{F_0}(n)=\max\{h_K(n),qm,t_0m+\rho(t_0)\}.
+\]
+For $E_w$ the unique maximum occurs at $s_*(m)=3q/4$ and gives
+$h_{E_w}(n)=1-q\mu$. Strict concavity yields both
+$h_{E_w}(n)>qm$ and $h_{E_w}(n)>t_0m+\rho(t_0)$, since $3q/4$ differs
+from $q$ and $t_0$.
+
+To bound the remaining term, retain just the cut with normal $v$ in the
+radius-$R$ ball. Since $R\mu>a$, its supporting point lies on that cut,
+so
+\[
+  h_K(n)\le a\mu+\sqrt{R^2-a^2}\sqrt{1-\mu^2}
+    =\frac{91q+\sqrt{29}}{48\sqrt5}<1-q\mu.
+\]
+The strict inequality is $195q+\sqrt{29}<48\sqrt5$. It follows, for
+example, from $q<0.5223$, $\sqrt{29}<5.39$, and $\sqrt5>2.236$,
+all verified by squaring.
+
+For every $u\in U$, the support of the entire ball at $s=3q/4$ in
+direction $u$ is at most
+\[
+ cs+\rho(s)=1+\tfrac58q-\tfrac{3\sqrt5}{4}q < a.
+\]
+The last inequality is equivalent to $4<q(1+3\sqrt5)$ and, after
+squaring and using $q^2=3/11$, to $19<9\sqrt5$. Thus $p(n)$ survives
+all twelve cuts. As $\langle n,p(n)\rangle>h_{F_0}(n)$ it belongs to
+$F_*\setminus F_0$. Both compact convex bodies have nonempty interior;
+convex combinations of $p(n)$ with a sufficiently small interior ball
+of $F_0$ give positive volume strictly beyond the supporting plane of
+$F_0$. This proves the volume inequality.
+\end{proof}
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.96\linewidth]{figures/swept_patches.pdf}
+ \caption{The final body $F_*$, with an enlargement of the marked apex region. Green marks the exposed parts of a swept envelope; the adjoining terracotta surface comes from taking the convex hull. The cuts are shown in ochre. The mesh distinguishes these surfaces; it is not used to certify the density.}\label{fig:swept}
+\end{figure}
+
+
+\section{Volume of the swept body}
+Lemma~\ref{lem:placement} and Proposition~\ref{prop:sweep-strict} give the rigorous comparison
+\[
+ m_1(\R^3)\ \ge\ d(F_*)\ >\ d(F_0)\ >\ 0.0990344.
+\]
+To estimate the additional volume, one can sample the exposed points in~\eqref{eq:sweep-point}, form their convex hull together with samples of $K$, the apices and the initial ball, and clip the result to the twelve halfspaces. The clipped polyhedron includes the planar cut faces. The computation reported in the supplied manuscript pairs each swept mesh with a six-apex mesh using the same samples of the sphere and the cut rims. It subtracts the polyhedral six-apex volume and adds back the value of $\vol(H)$ from~\eqref{eq:delta}. According to that report, in the runs below the spherical facets retained in the six-apex mesh were retained in the swept mesh; their common approximation error therefore cancels. The new patches, their rims and the floating-point hull calculations still introduce error.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{@{}rrrr@{}}\toprule
+Patch resolution & Sphere samples & Rim samples & Estimated $d(F_*)$ \\\midrule
+64  & 100\,000 & 2\,048 & 0.0990382763\\
+128 & 100\,000 & 2\,048 & 0.0990382978\\
+256 & 100\,000 & 2\,048 & 0.0990383030\\
+256 & 250\,000 & 4\,096 & 0.0990383029\\\bottomrule
+\end{tabular}
+\caption{Matched-mesh estimates for the swept construction. Agreement across resolutions indicates numerical stability, not a one-sided error bound.}\label{tab:estimates}
+\end{table}
+The mesh-generation code and meshes underlying Table~\ref{tab:estimates} are not included in the accompanying files, so these values have not been independently reproduced for this revision. The table records inherited numerical evidence only; no error enclosure is available.
+
+The finest reported calculation in Table~\ref{tab:estimates} gives $\vol(F_*)\approx0.49096570484$ and $d(F_*)\approx0.09903830$. The corresponding estimate for the fixed-ball hull is $d(F_0)\approx0.0990366715$; the estimated density gain from the sweep is about $1.63\times10^{-6}$. Proposition~\ref{prop:sweep-strict} proves the sign of this gain independently of the computation. Certifying its magnitude would require a one-sided volume estimate for the new patches.
+
+\paragraph{Relation to diameter completion.}
+A diametrically complete Euclidean body has constant width; see Moreno and Schneider~\cite{MS}. Our enlargements are constrained by the separating planes: the opposite horizontal cuts bound the width by $2a<1$. The circular meridian of an individual sweep also recalls the spindle-torus pieces in Meissner polyhedra~\cite{Hynd}, but the present body is defined by the swept balls, convexification and the HCP cuts. We do not assert that it is maximal under these constraints.
+
+
+\section{Conclusion}
+The unpaired interlayer neighbour directions of HCP permit six extensions beyond a truncated ball. Adding auxiliary balls yields twelve explicit disjoint caps outside the six-apex hull and proves a density greater than $0.0990344$. Sweeping the auxiliary balls continuously gives a further strict increase while preserving the diameter and separation constraints.
+
+The magnitude of the swept improvement remains uncertified: the inherited mesh estimate $0.09903830$ has no one-sided error bound or accompanying reproduction code. A next step is to bound the volume of the exposed swept patches with interval arithmetic or certified inner polyhedra. Further questions are whether the parameters and sweep families can be optimized, whether the resulting body is maximal under the HCP cuts, and whether other periodic centre arrangements permit larger densities. The construction does not determine $m_1(\R^3)$ or establish optimality among periodic sets.
+
+\paragraph{Statement on the AI use.}
+The results presented in this manuscript were developed with the assistance of GPT-6 Astra. AI assistance was also used to review and revise the exposition and organize the proofs. Responsibility for the final manuscript and its verification rests with the authors.
+
+\begin{thebibliography}{99}
+\bibitem{Croft} H. T. Croft, Incidence incidents, \emph{Eureka (Cambridge)} \textbf{30} (1967), 22--26.
+\bibitem{ACMVZ} G. Ambrus, A. Csisz\'arik, M. Matolcsi, D. Varga and P. Zs\'amboki, \href{https://arxiv.org/abs/2207.14179}{The density of planar sets avoiding unit distances}, arXiv:2207.14179, revised 2023.
+\bibitem{Fuk} L. Fukshansky, \href{https://arxiv.org/abs/0911.4106}{Revisiting the hexagonal lattice: on optimal lattice circle packing}, arXiv:0911.4106 (2009).
+\bibitem{Hales} T. Hales, \emph{Dense Sphere Packings: A Blueprint for Formal Proofs}, London Mathematical Society Lecture Note Series \textbf{400}, Cambridge University Press, 2012, Chapter~1.
+\bibitem{BPT} C. Bachoc, A. Passuello and A. Thiery, \href{https://arxiv.org/abs/1401.6140}{The density of sets avoiding distance 1 in Euclidean space}, arXiv:1401.6140, revised 2015.
+\bibitem{DOV} E. DeCorte, F. M. de Oliveira Filho and F. Vallentin, \href{https://doi.org/10.1007/s10107-020-01562-6}{Complete positivity and distance-avoiding sets}, \emph{Mathematical Programming} \textbf{191} (2022), 487--558.
+\bibitem{PC} M. S. Payne and D. Coulson, \href{https://oldsite.austms.org.au/Gazette/2007/May07/097TechCoulson.pdf}{A dense distance 1 excluding set in $\mathbb R^3$}, \emph{Australian Mathematical Society Gazette} \textbf{34} (2007), no.~2, 97--102.
+\bibitem{MS} J. P. Moreno and R. Schneider, \href{https://doi.org/10.1007/s00454-011-9393-1}{Structure of the space of diametrically complete sets in a Minkowski space}, \emph{Discrete \& Computational Geometry} \textbf{48} (2012), 467--486.
+\bibitem{Hynd} R. Hynd, \href{https://doi.org/10.1007/s10711-024-00933-z}{The density of Meissner polyhedra}, \emph{Geometriae Dedicata} \textbf{218} (2024), article 89.
+\end{thebibliography}
+\end{document}
