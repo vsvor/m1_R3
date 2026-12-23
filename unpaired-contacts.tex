@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{16344A}
+\definecolor{teal}{HTML}{006A67}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Unpaired contacts in dense sphere packings}]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal} DENSE COLORINGS\quad/\quad GEOMETRY}
+\fancyhead[R]{\small\sffamily\color{ink}Unpaired contacts}
+\fancyfoot[L]{\small\sffamily\color{ink}Research note\quad$\cdot$\quad 23 December 2026}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\tit}[1]{{\LARGE\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\sffamily\color{teal}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\db}[1]{\href{https://leapsinbounds.org/constants/sphere-packing-#1/}{dimension #1}}
+\newcommand{\cs}{\href{https://neilsloane.com/doc/BEST/Me194.pdf}{Conway--Sloane (1995)}}
+\newcommand{\source}[1]{\par\medskip\hrule\smallskip{\small #1\par}}
+\raggedbottom
+\begin{document}
+\tit{Unpaired contacts in dense sphere packings}
+Let $P$ be a periodic set of centres with minimum separation $a$. A contact $x+au$ at $x\in P$ is \key{unpaired} if $\norm{u}=1$ and $x-au\notin P$. We ask for at least one such contact in a period, hence a positive density of affected centres. A single vacancy in an infinite packing would otherwise make this question trivial.
+\sub{What can be asserted through dimension 24?}
+\begin{center}
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Dimensions & Status for periodic packings\\
+\midrule
+$3$ & Proved optimal, unpaired contacts in HCP.\\
+$5,6,7,9,11,13,14,15,17$--$23$ & Examples at the tabulated best known densities.\\
+$2,8,24$ & Periodic optima are lattices; every contact is paired.\\
+$4$ & Same conclusion in two December 2026 preprints.\\
+$10,12,16$ & Standard examples paired; no exclusion in general.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Optimality refers to packing equal balls, not to avoiding distance 1. For $N$ centres per period of volume $V$, we use centre density $\delta=(a/2)^d N/V$. The occupied fraction is $\delta$ times the volume of the unit $d$-ball. The examples below match the \href{https://leapsinbounds.org/constants/}{published and archived lower bounds} after this conversion. The list gives existence results, not a classification. Examples in dimensions 25--30 appear on pp.~5--6 at classical benchmark densities.
+
+A lattice always pairs every direction (see p.~6 for the planar equality case). This applies to the Coxeter--Todd and Barnes--Wall examples in dimensions 12 and 16. The \href{https://errorcorrectionzoo.org/c/best}{Best packing} in dimension 10 is not a lattice, but for any $P=C+2\Z^d$ with $C$ binary, $2x-y\equiv y\bmod 2$ for $x,y\in P$. Consequently even the full packing is centrally symmetric about each centre.
+\sub{Why a missing opposite gives a strict gain}
+Rescale $P$ to separation $s<2$ close to 2. Let $S_x$ be the unit contact directions at $x$ and form the closed core, in local coordinates,
+\[
+ K_x=\{y:\norm{y}\le 1/2,\quad v\cdot y\le (s-1)/2\ \text{for all }v\in S_x\}.
+\]
+The two cuts for each contact guarantee separation at least 1 by projection. Suppose all noncontacts are farther than 2 and some unpaired $u\in S_x$ satisfies
+\[
+                    \max_{v\in S_x}(-u)\cdot v<s-1.
+\]
+Both conditions hold for $s$ sufficiently close to 2 by periodicity. The point $p=-u/2$ lies strictly inside every cutting half-space. The only point of the original ball at distance 1 from $p$ is $u/2$, which was cut off. Compactness gives $\max_{y\in K_x}\norm{p-y}<1$.
+
+Thus we may replace $K_x$ by the convex hull of $K_x$ and a sufficiently small closed ball around $p$. The diameter stays at most 1, since convexification cannot increase diameter. All cuts are respected, and noncontacts retain separation greater than 1. Repeat periodically and take interiors. This gives a 1-avoiding set of strictly greater density than these cores at the same scale. It need not beat a different packing or an optimized bound for $m_1(\R^d)$.
+\source{Optimality: \href{https://arxiv.org/abs/1501.02155}{Hales et al.}, \href{https://arxiv.org/abs/1603.04246}{Viazovska}, \href{https://arxiv.org/abs/1603.06518}{Cohn et al.} For $D_4$ see the preprints by \href{https://hexagonmath.org/pdf/2612.02146v1}{Li} and \href{https://hexagonmath.org/pdf/2612.02584v1}{Jaswal}, and \href{https://jiggerwit.wordpress.com/2026/12/17/the-sphere-packing-problem-in-dimension-4/}{Hales's audit}. Contact tests and variants here are deductions, not claims of priority.}
+\newpage
+\tit{The first examples: dimensions 3 to 9}
+In hexagonal close packing (HCP), stack triangular layers of side 1 at separation $\sqrt{2/3}$, alternating two translates differing by a triangle centroid displacement. Each centre has six paired neighbours in its layer. The two adjacent layers have identical sets of three horizontal displacements, forming a triangle rather than a centrally symmetric set. Thus all six oblique contacts are unpaired.
+\sub{One four-dimensional fibre for three different bases}
+Write $D_n=\{z\in\Z^n:\sum z_i\equiv0\bmod 2\}$. In dimension 4 use the four shifts
+\[
+             0,\quad e_1,\quad h=\tfrac12(1,1,1,1),\quad h-e_1 .
+\]
+Modulo $D_4$ they form a group of exponent 2. Each nonzero class has eight vectors of length 1: either $\pm e_i$ or half-sign vectors of fixed sign parity. At each point of a base of minimum distance 1, put a copy of $D_4$ translated by the shift specified by its colour. Adjacent base points must have different colours.
+
+All three bases below have no distances strictly between $1$ and $\sqrt2$. Hence the full minimum is $\sqrt2$. Each centre has 24 contacts in its own fibre, eight per adjacent base point and one per same-colour base point at distance $\sqrt2$. Contacts over opposite unit base steps are paired precisely when the two destination colours agree.
+
+\key{Dimension 5.} Colour $\Z$ by $j\bmod 3$. Then $24+2\cdot8=40$ contacts include 16 unpaired. The volume per centre is 2, as for $D_5$. Alternating just two shifts would instead give a lattice: every opposite pair of steps would end in the same colour.
+
+\key{Dimension 6.} On the unit triangular lattice with basis angle $60^\circ$, colour $(i,j)$ by $i+2j\bmod3$. Opposite steps have different colours in every direction. There are 48 unpaired contacts out of 72; the volume per centre is $\sqrt3$, as for $E_6$.
+
+\key{Dimension 7.} Use $D_3/\sqrt2$, with colour at $(x,y,z)/\sqrt2$ given by
+\[
+        \big(z\bmod 2,\ (x+\lfloor z/2\rfloor)\bmod 2\big).
+\]
+All nearest steps change a bit. For the eight steps changing $z$, opposite destinations differ in the second bit. Among the six steps $\pm2e_i/\sqrt2$ only the four horizontal ones preserve colour. Thus 64 contacts are unpaired out of $24+96+4=124$. The volume per centre is $\sqrt2$, as for $E_7$.
+
+In all three examples the next separation is at least $\sqrt{3/2}$ times the minimum, by integrality of squared distances. Contact unit vectors have inner products in $\frac14\Z$ by the displayed coordinates. Hence both conditions on p.~1 hold for $7/4<s<2$.
+For $1+\sqrt3/2\le s<2$ the removed caps have disjoint interiors: contact directions are at least $60^\circ$ apart and each cap has angular radius at most $30^\circ$. Thus the core volumes equal those from $D_5$ and $E_6$ at the same spacing, and exceed that from $E_7$ (124 rather than 126 cuts). Extension gives a strict advantage in all three comparisons.
+\sub{Dimension 9: two translates}
+Use $D_9\cup(D_9+w)$, where $w=(\tfrac12,\ldots,\tfrac12,\tfrac25,\tfrac3{10})$ has seven halves and squared length 2. Coordinatewise minimization with even parity yields $2^6=64$ shortest displacements across the two copies. None has an opposite since $2w\notin D_9$. There are also $2\cdot9\cdot8=144$ internal contacts. The volume per centre is 1.
+\source{Families: \cs, Sections 3--7 and 9C. See also \href{https://link.springer.com/article/10.1007/s00454-026-00841-x}{Variations on Five-Dimensional Sphere Packings} (2026). Counts refer to the specified choices.}
+\newpage
+\tit{Dimension 11: alternating Witt layers}
+Here is an explicit realization at the \href{https://leapsinbounds.org/constants/sphere-packing-11/}{Cohn density $577/16384$}. The slab idea and target density are from the \href{https://github.com/alexlegeartis/SpherePackings}{Kravatskiy--Cohn record history}. The following rational coordinates give a direct test; no identification with the archived coordinates is required.
+
+Use the Witt system $S(5,6,12)$: every five positions lie in a unique six-element block. Distinct incidence vectors have Hamming distance at least 4. Let $C_{ab}$ consist of the first ten bits of the blocks ending in $ab$. There are $\binom{12}5/6=132$ blocks, with 66 through a point and 30 through a pair. Thus $C_{11},C_{00},C_{01}$ have sizes $30,30,36$ and weights $4,6,5$, respectively.
+\sub{The periodic set}
+Work modulo $2\Z^{10}$ horizontally and with vertical period 32. Let $F$ consist of the incidence vectors of five disjoint pairs partitioning the ten positions. Use the layers
+\[
+\begin{array}{ll}
+ z\ \text{odd integer}: & C_{01},\\
+ z=2,4,\ldots,16: & C_{11}\ \cup\ (\one-F),\\
+ z=18,20,\ldots,32: & C_{00}\ \cup\ F .
+\end{array}
+\]
+Here $\one$ is the all-ones vector. Distinct residues in a layer differ in at least four bits. Consecutive layers differ in at least three bits, by the block distance or the weight difference. The squared minimum is therefore at least 4.
+
+Insert the following four residues $(x_j,z_j)=((-1)^j t_j e_1,2j-s_j)$, their reflections about height 9, and $(e_2,9)$. Insert a second copy of these nine translated by $(\one,16)$. Decimals in the table are exact.
+\[
+\begin{array}{c|rrrr}
+ j&1&2&3&4\\ \hline
+ s_j&0.5857&0.5952&0.641&0.711\\
+ t_j&0&0.196&0.232&0.296
+\end{array}
+\]
+\key{Distance check.} Against weight 4 the squared distance is at least $4-2t_j+t_j^2+s_j^2\ge4$; against weights 5 and 8 the horizontal distance alone suffices. At the boundary of the slab the closest weight-2 layer gives $2+1.4143^2>4$. The middle point differs from weight 4 by at least three bits and one vertical unit, and from weight 5 by at least four bits. Complementing the bits proves the same bounds for the second slab.
+
+Consecutive new heights up to 9 give squared distances
+$(2+s_j-s_{j+1})^2+(t_j+t_{j+1})^2$ and $(1+s_4)^2+1+t_4^2$, respectively:
+$4.00050625,4.00208164,4.003684,4.015137$.
+Other nonconsecutive heights in that slab differ by more than 2. Across copies the horizontal coordinates differ by 1 in at least eight positions.
+\sub{Density and a missing opposite}
+There are $16(36+35)+18=1154$ residues in volume $32\cdot 2^{10}$. At height 1 choose a weight-5 block residue. Extend three of its positions together with the last two positions to a Witt block. It shares exactly those three horizontal positions, since two blocks cannot share five positions. This gives a contact of weight 4 at height 2. Its reflection would have weight 4 modulo 2 at height 0, where the only weights are 6 and 2.
+\newpage
+\tit{Dimensions 13 to 15: changing the layers}
+Let $C$ be a binary length-12 code of size 144 and minimum distance 4. Take the 132 Witt blocks on p.~3, six disjoint pairs and their complements. The weight differences and the block property verify the distance. Set $u=\one/2$ in $\R^{12}$. All horizontal codes below are repeated modulo $2\Z^{12}$.
+\sub{Dimension 13: breaking the symmetry of a stack}
+Stack $C$ at integer heights with shifts $0,u,b,u+b$ in cyclic order, where $b=\one-e_1$. Consecutive layers differ by half-integers in every coordinate. The squared horizontal distance is at least 3, attained once per codeword from any given centre. The minimum distance is 2 and $\delta=144/2^{12}=9/256$.
+
+Write $s_j$ for the shift at height $j$. A reflected neighbour could occur only if two codewords differed by $2s_j-s_{j-1}-s_{j+1}\equiv e_1\bmod 2$. The code distance excludes this. All $2\cdot144=288$ adjacent-layer contacts are unpaired.
+\sub{Dimension 14: a triangular stack}
+Use the triangular base from p.~2 with $t=i+2j\bmod 3$ and $r=i\bmod 3$. For $t=0$ place $C$ shifted by $0,e_1,e_2$ according to $r$. For $t=1,2$, place
+\[
+ u+\{w\in\F_2^{12}:\ \textstyle\sum w_a=t-1,\quad \sum w_a a=\sigma_r\}.
+\]
+The coordinates are labelled by the twelve vectors $a$ outside a fixed two-dimensional subspace $U\subset\F_2^4$. The $\sigma_r$ are three different elements of $U$. The five binary equations are independent (no affine hyperplane contains twelve labels). Each sheet has 128 words, with minimum distance at least 4 by parity and distinctness of labels.
+
+At unit base distance the horizontal squared separation is at least 3: either by half-integrality or because an odd difference of weight 1 would have syndrome outside $U$. At base distance $\sqrt3$ the type is the same but $r$ differs, giving disjoint residues. Thus the minimum is 2 and $\delta=(144+128+128)/(3\cdot2^{12}\sqrt3/2)=25/(384\sqrt3)$.
+
+From a type-0 centre, every adjacent sheet supplies contacts. Their reflections preserve the parity of the binary part after subtracting $u$ (the length is even), whereas opposite sheets have different parities. Conversely, from either half-integer type the reflection of a type-0 contact is integral and the opposite sheet is half-integral.
+\sub{Dimension 15: a colour switch}
+Take $E_8=D_8\cup(D_8+\one/2)$ and $E_7$ its section perpendicular to a root. Put $M=TE_8$ where $T$ acts on successive coordinate pairs by $(x,y)\mapsto(x+y,x-y)$. Then $2E_8\subset M\subset E_8$, since $T^2=2I$ and the coordinate sums of images are even. The 16 colours $E_8/M$ have exponent 2. Over each $x\in E_7$ put the fibre $x+M$ in the other eight coordinates. The colour switch continues on p.~5.
+\source{Sources: \href{https://neilsloane.com/doc/Me14.pdf}{Leech--Sloane (1971)}, Sections 3 and 4; \href{https://leapsinbounds.org/constants/sphere-packing-14/}{Kravatskiy's Hamming--Witt stack (2026)}.}
+\newpage
+\tit{Switching colours and translating a component}
+\key{Dimension 15, continued.} The fibre minimum is 2. The 120 root lines of $E_8$ are divided among 15 nonzero colours. Lines of one colour are orthogonal since $M$ has squared norms divisible by 4, so each colour contains exactly eight lines. Thus for any distinct colours the shortest distance between the fibres in the last eight coordinates is $\sqrt2$. Any proper colouring of the root graph of $E_7$ gives a packing of minimum 2 with $\delta=1/(16\sqrt2)$, since $E_7$ has covolume $\sqrt2$ and non-root steps have length at least 2.
+
+Among the 63 root lines of $E_7$ choose a nonzero colour difference $b$ represented by at most four lines. Take a nonzero integer linear functional $\ell$ on $E_7$ vanishing on these lines and a root $v$ with $\ell(v)\ne0$. For an integer $m>2|\ell(v)|$ interchange the colours $[v]$ and $[v]+b$ just on the levels $\ell(x)\equiv\ell(v)\pmod m$. This remains proper: edges between the two colours have both ends on the same level. At 0 the two fibres over $\pm v$ now have different colours, so their contacts are unpaired. The switch is periodic.
+\key{Why this switch fails in dimension 16.} Replace the base by $E_8$. Each of the 16 colour classes has minimum at least 2, so each has point density at most $1/16$ by Viazovska's theorem. They sum to 1; periodicity forces each to be a translate of some rotated $\sqrt2 E_8$ lattice $N\subset E_8$. By duality $E_8\subset N^*=N/2$, hence $2E_8\subset N$. Opposite steps must end in the same colour. This rules out asymmetry only for this fibre model.
+\sub{Dimension 17: two shifts of the same lattice}
+Let $R$ consist of the 32 binary affine functions on $\F_2^4$ in evaluation-vector form. Put $L=(2D_{16}+R)/\sqrt2$. This is a lattice because two affine supports have even intersection. Its covolume is $2^{17}/(32\cdot 2^8)=16$, and its minimum is 2 from the minimum nonzero weight 8 of $R$ and the minimum of $D_{16}$.
+
+Let $t,u$ be the evaluation vectors of $x_1x_2+x_3x_4$ and $x_1x_3+x_2x_4$, respectively, divided by $\sqrt2$. Both have squared distance 3 from $L$: each quadratic has weight 6 and differs from every affine function in 6 or 10 places. Indeed the signed sum over four bits factors into two sums of absolute value 2. Stack at integer heights with cyclic shifts $0,t,t+u,u$. The minimum is 2 and $\delta=1/16$. The adjacent shifts from any layer are of types $\pm t,\pm u$. Neither $t+u$ nor $t-u$ belongs to $L$, since the sum of the two binary forms is not affine. The adjacent contacts are therefore unpaired.
+\sub{Dimensions 18 and 27--30: moving to first contact}
+For the orthogonal code pairs $C,C'$ in \href{https://www.yvesedel.de/Papers/Sphere.pdf}{Bierbrauer--Edel, Section 2}, use
+\[
+ E=-2C+4D_n,\qquad O=-\one+2C'+4(e_1+D_n).
+\]
+The common code parameters $[n,k,d]$ are $[18,9,6]$, $[27,13,8]$, $[28,14,8]$, $[29,14,8]$, $[30,15,8]$. The within-part minimum is $a=\sqrt{4d}$. Cross differences are odd; if all entries were $\pm1$, the odd-sum correction in $4\Z^n$ after division by 4 would reduce modulo 2 to the intersection of two orthogonal supports, impossible. Hence $w=-\one+4e_1$ is a shortest cross difference of length $r=\sqrt{n+8}>a$.
+
+Translate $O$ by $(a/r-1)w$. The reverse triangle inequality keeps every cross distance at least $a$, with equality only for the old difference $w$. Thus no reverse cross contact exists; the new vector is nonintegral and cannot be paired inside $E$ either. Density is unchanged: $\delta=(a/2)^n2^{k-2n}$.
+\newpage
+\tit{Projections and stacks of the Leech lattice}
+\sub{Dimensions 19--23: every contact is unpaired}
+Take the Leech lattice $\Lambda$ of minimum 2 and decompose the ambient space orthogonally as $\R^d\oplus\R^{24-d}$. In the antipode construction one selects the lattice points $(x,s)$ with $s$ in a prescribed simplex vertex set $S$, then projects to $x$. The following data are from \href{https://arxiv.org/pdf/2505.02394}{Chen, Hu, Li, Wang and Wu (2025), Theorem 2 and p.~3}, and \href{https://arxiv.org/pdf/math/0207182}{Conway--Sloane, The Antipode Construction for Sphere Packings, p.~4} for $d=22$:
+\[
+\begin{array}{c|ccccc}
+d &19&20&21&22&23\\ \hline
+|S|&6&5&4&3&2\\
+\beta=\operatorname{diam}(S)^2 &8/15&2/5&5/12&1/3&1/6
+\end{array}
+\]
+Projected separation is at least $a=\sqrt{4-\beta}$. Suppose $x+v$ and $x-v$ are contacts at $x$, with $\norm v=a$. Lift the three points to $(x,s),(x+v,t),(x-v,r)$. Adding the last two and subtracting twice the first gives
+\[
+               (0,t+r-2s)\in\Lambda,\qquad \norm{t+r-2s}\le 2\sqrt\beta<2.
+\]
+It follows that $s=(t+r)/2$. Extremality of $s$ forces $t=r=s$, contradicting $a<2$. This argument also rules out any opposite pair of equal lengths below 2.
+
+\key{Coordinate convention.} In units of $1/\sqrt8$, a Leech vector has integer entries of common parity $m$, with $m=0$ or 1. The positions congruent to $m+2$ modulo 4 form a binary Golay codeword and the coordinate sum is $4m$ modulo 8. An octad is a weight-8 codeword. Thus both $\sqrt2(e_i\pm e_j)$ and $\one_O/\sqrt2$ for an octad $O$ are minimum vectors.
+
+\key{Attainment.} Here are checks that the displayed radii have actual contacts. In the coordinates of Chen et al., a minimum vector $w$ with $Aw=e_i$ projects from the zero fibre to vertex $i$ and loses squared length $M_{ii}$. In dimensions 19 and 20 take, respectively, $\sqrt2(e_{11}+e_{13})$ and $\sqrt2(e_6-e_{14})$, giving $i=5,1$. For 21 take $w=\one_O/\sqrt2$, where $O$ is a Golay octad meeting the first nine coordinates exactly in $\{1,3\}$; then $i=1$. Such an octad exists: by the Steiner system $S(5,8,24)$, inclusion-exclusion through triples gives the lower bound $77-7\cdot21+21\cdot5-35=0$, strictly improved since the first eight positions form an octad meeting six excluded positions.
+
+For 22 the source counts contacts explicitly. For 23 choose the normal $(4,-2,2^7,0^{15})/\sqrt8$ with positions 2 through 9 an octad (powers denote repetitions). Its squared length is 6 and its inner product with $\sqrt2(e_3+e_{10})$ is 1. Thus the projected minimum loses squared length $1/6$.
+\sub{Dimensions 25 and 26: two further classical densities}
+In units of $1/\sqrt8$ use shifts $t=(4,0^{23})$ and $u=(2^4,0^{20})$. The three vectors $t,u,t-u$ have distance $\sqrt2$ to $\Lambda$. Indeed odd Leech words cost at least $24/8$ in squared distance. For even words the halved residues form a Golay word. Weight 4 is at distance at least 4 from the code, proving the claim for $u,t-u$. For $t$ a nonzero codeword costs at least $32/8$; the zero residue costs at least $16/8$ since the sum condition excludes $t$ itself. Also $2t,2u\in\Lambda$.
+
+Use the line and triangle of p.~2, now of step $\sqrt2$, with shifts $0,t,u$ for their three colours and fibres $\Lambda$. The minimum is 2 and opposite base steps lead to distinct shifts modulo $\Lambda$. These give the \href{https://www.math.rwth-aachen.de/homes/Gabriele.Nebe/LATTICES/density.html}{classical centre densities} $1/\sqrt2$ and $1/\sqrt3$. No exhaustive record survey above dimension 24 is intended.
+\source{In the plane, periodic optimality forces regular hexagonal Voronoi cells. Indeed, for unit discs the mean side count is at most 6 by Euler's formula on a period torus, and a cell with $k$ sides has area at least $k\tan(\pi/k)$ by moving its sides tangent and applying Jensen's inequality to the successive angles. This function is strictly convex and decreasing for $k\ge3$. Equality forces regular circumscribed hexagons, hence the triangular lattice.}
+\end{document}

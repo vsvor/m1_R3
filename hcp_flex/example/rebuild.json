@@ -1,0 +1,27 @@
+{
+  "relaxed_score": 0.09950229089364143,
+  "uncorrected_max_distance": 1.0000005183219383,
+  "floating_hull_density": 0.09950221688284011,
+  "certificate": {
+    "valid": true,
+    "strict_lower_bound": "0.099502216882844",
+    "rational_density_lower_bound": "17711541608994996761701549/178001477392697784017339526",
+    "beats_v2": true,
+    "fixed_v2_geometry_bound": null,
+    "point_count": 602735,
+    "triangles": 1205466,
+    "determinant_sum": "53134624826984990285104647",
+    "degree_one_ray": [
+      104729,
+      130363,
+      155921
+    ],
+    "pair_mode": "integer tree",
+    "leaf_evaluations_including_padding": 145174272,
+    "horizontal_spacing": "479075367/250000000",
+    "layer_height": "387780467/250000000",
+    "tilt_parameter": "95261067/500000000",
+    "denominator": 500000000,
+    "certificate_sha256": "5ee9510fc9196960c2945b6702711c0ba79900abc9cb413a807d6f1c04cd308c"
+  }
+}

@@ -1,0 +1,1536 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Eva Belova, Vsevolod Voronov},pdftitle={Improving the density of unit-distance-avoiding sets}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\intr}{int}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{1.5em}
+\definecolor{sphereblue}{HTML}{27647F}
+\definecolor{patchred}{HTML}{AD5025}
+\title{Improving the density of unit-distance-avoiding sets in $\mathbb{R}^3$  \\ via hexagonal close packing}
+\author{Eva Belova, Vsevolod Voronov}\date{}
+\begin{document}
+\raggedbottom
+\maketitle
+\vspace{-2.2em}
+
+\begin{abstract}
+We construct an open periodic subset of $\R^3$ that avoids distance one
+and has density greater than $0.0995022$. Switching from face-centred
+cubic packing to hexagonal close packing leaves the six nearest neighbours
+in adjacent layers without opposite partners. This asymmetry allows us
+to extend a truncated ball in six directions. We then optimize the shape
+and layer spacing numerically by sampling directions on successively
+finer grids. 
+\end{abstract}
+
+\section{Introduction}
+A set $E\subset\R^3$ \emph{avoids distance one} if no two of its points
+are exactly one unit apart. Write $m_1(\R^3)$ for the supremum, over
+measurable sets with this property, of the upper density
+\[
+ \overline\delta(E)=\limsup_{L\to\infty}
+       \frac{\vol(E\cap[-L,L]^3)}{(2L)^3}.
+\]
+For periodic sets the limit exists and equals the volume fraction
+$\delta(E)$ in a period cell.
+
+\begin{theorem}\label{thm:main}
+There exists an open periodic set $E_{\rm sup}\subset\R^3$ avoiding distance one with
+\[
+ m_1(\R^3)\ge\delta(E_{\rm sup})\ge
+ \frac{17711541608994996761701549}{178001477392697784017339526}
+ >0.099502216882844.
+\]
+\end{theorem}
+
+Both constructions use two sites per period. A polyhedral body occupies
+one site and its central inversion occupies the other. We keep distances
+within each open copy below one and separate neighbouring copies by
+parallel planes. Sections~\ref{sec:direct} and~\ref{sec:search} develop
+the radial construction. Section~\ref{sec:flex} proves
+Theorem~\ref{thm:main} by optimizing paired supporting planes and
+certifying the resulting polytope with integer arithmetic.
+Figure~\ref{fig:flex-radius} shows this polytope and maps its radius.
+
+Croft's planar \emph{tortoise} construction~\cite{Croft} illustrates
+the separation principle (Figure~\ref{fig:croft}). A tortoise is the
+intersection of an open disc of radius $1/2$ with an open regular hexagon
+whose opposite sides are $x<1$ apart. Translate it along a triangular
+lattice of nearest-centre distance $1+x$, with the sides facing the six
+neighbours. The disc controls the diameter and the cuts leave a gap of one
+between neighbouring copies. Optimizing $x$ gives $x\approx0.96553$ and
+density approximately $0.22936$~\cite{ACMVZ}.
+
+\begin{figure}[!t]
+\centering
+\input{figures/croft_tortoise.tex}
+\caption{Croft's planar tortoise construction.}\label{fig:croft}
+\end{figure}
+
+Payne and Coulson~\cite{PC} placed truncated balls at the centres of a
+face-centred cubic packing (FCC), obtaining density
+$\pi(2\sqrt{3/11}-1)/\sqrt2=0.0987784736\ldots$.
+Kupavskii, Raigorodskii and Titova~\cite{KRT} obtained the same density
+by intersecting balls with the Voronoi cells of the FCC lattice $D_3$
+and scaling the intersections about their centres. They also used this
+method to bound $m_1(\R^n)$ from below for $4\le n\le8$.
+
+In the plane the triangular lattice is the unique densest lattice packing
+of congruent discs up to isometry and scaling~\cite{Fuk}. In three
+dimensions both FCC and hexagonal close packing (HCP) attain the optimal
+sphere-packing density $\pi/\sqrt{18}$~\cite{Hales}. Their different
+layer sequences change which parts of a truncated ball can be enlarged.
+
+All twelve FCC neighbours occur in opposite pairs. In HCP only the six
+horizontal neighbours do. The open circles in Figure~\ref{fig:fcc-hcp}
+mark the directions in which the body can expand opposite the six
+interlayer cuts.
+
+\begin{figure}[!htb]
+\centering
+\input{figures/fcc_hcp_neighbours.tex}
+\caption{Nearest neighbours in FCC and HCP.}\label{fig:fcc-hcp}
+\end{figure}
+
+At the exact HCP spacings this observation gives a construction of density
+greater than $0.0990344$ (Section~\ref{sec:hcp}). A larger gain comes from
+allowing the body to contract in some directions as it expands in others.
+The radial search chooses how far the body extends along each sampled
+ray. The second search instead chooses how much of the available width
+to allocate on either side of the centre. Its certified lower bound
+exceeds the exact density of the radial construction by approximately
+$3.29377\times10^{-8}$.
+
+For the unrestricted problem, Bachoc, Passuello and Thiery~\cite{BPT}
+combine an analytic relaxation with finite unit-distance graphs, and
+DeCorte, de Oliveira Filho and Vallentin~\cite{DOV} use completely positive
+functions. In Section~\ref{sec:upper} we bound how much further one can
+improve the density by changing the two component shapes while keeping
+the periods and directed separating normals fixed. Section~\ref{sec:higher}
+extends the HCP argument to unpaired contacts in higher dimensions.
+
+\paragraph{Use of AI.}
+The results presented in this manuscript were developed with the assistance of GPT-6 Astra. AI assistance was also used to review and revise the exposition and organize the proofs. Responsibility for the final manuscript and its verification rests with the authors.
+\section{Alternating triangular layers}\label{sec:placement}
+Let $\ell$ be the horizontal nearest-neighbour spacing and $h$ the distance
+between successive layers. In Euclidean coordinates put
+\[
+ e_1=(\ell,0,0),\quad e_2=(\ell/2,\sqrt3\,\ell/2,0),\quad k=(0,0,h),
+ \qquad \tau=(e_1+e_2)/3+k.
+\]
+The sites in the even layers form the lattice
+$\Lambda=\Z e_1+\Z e_2+2\Z k$. Those in the odd layers form
+$\Lambda+\tau$, so their projections lie at the centroids of triangles
+in the preceding layer. For a compact set $J$ with boundary of zero
+volume define
+\begin{equation}\label{eq:set}
+ \mathcal A_{\ell,h}(J)=
+ \bigcup_{\lambda\in\Lambda}
+ \big[(\lambda+\intr J)\cup(\lambda+\tau-\intr J)\big].
+\end{equation}
+In Figure~\ref{fig:layers} the blue dots carry $J$ and the red squares
+carry $-J$. The vertices of the shaded triangle are the three closest
+sites in the lower layer to the red square above its centroid.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=1.47]
+ \foreach \i in {0,1,2}{
+   \foreach \j in {0,1,2}{
+     \coordinate (p\i\j) at ({\i+.5*\j},{.8660254*\j});
+   }
+ }
+ \fill[sphereblue!10] (p00)--(p10)--(p01)--cycle;
+ \foreach \j in {0,1,2}{\draw[black!30] (p0\j)--(p2\j);}
+ \foreach \i in {0,1,2}{\draw[black!30] (p\i0)--(p\i2);}
+ \draw[black!30] (p01)--(p10) (p02)--(p20) (p12)--(p21);
+ \draw[sphereblue,->,>=stealth,thick,shorten >=2pt] (p00)--node[below]{$e_1$} (p10);
+ \draw[sphereblue,->,>=stealth,thick,shorten >=2pt] (p00)--node[left]{$e_2$} (p01);
+ \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\fill[sphereblue] (p\i\j) circle(2pt);}}
+ \foreach \i in {0,1}{\foreach \j in {0,1}{
+  \fill[patchred] ({.5+\i+.5*\j},{.288675+.8660254*\j}) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+ }}
+\end{tikzpicture}
+\caption{Two successive triangular layers viewed from above.}\label{fig:layers}
+\end{figure}
+
+For a unit vector $u$, write $h_J(u)=\sup_{p\in J}u\cdot p$.
+We use $B(x,r)$ for the closed Euclidean ball.
+
+The six shortest nonzero offsets in a layer are $\ell b_j$, where
+$b_j=(\cos(j\pi/3),\sin(j\pi/3),0)$ for $0\le j<6$.
+From an even site the three closest sites in each adjacent layer have
+offsets
+\begin{equation}\label{eq:offsets}
+ d_{j,\sigma}=
+ \left(\frac{\ell}{\sqrt3}\cos\phi_j,\frac{\ell}{\sqrt3}\sin\phi_j,\sigma h\right),
+ \qquad \phi_j=\pi/6+2j\pi/3,\quad 0\le j<3,\quad \sigma=\pm1.
+\end{equation}
+For each such offset choose a unit normal $u_{j,\sigma}$ pointing
+towards the neighbouring copy. We allow this normal to tilt away from
+the line of centres.
+
+\begin{lemma}[Layer placement]\label{lem:placement}
+Suppose $\ell>1.9$, $h>1.5$, $J\subset B(0,3/5)$ and $\diam J\le1$.
+If the supports satisfy
+\begin{equation}\label{eq:gaps}
+ h_J(b_j)+h_J(-b_j)\le\ell-1,\qquad
+ 2h_J(u_{j,\sigma})\le u_{j,\sigma}\cdot d_{j,\sigma}-1
+\end{equation}
+for the respective offsets, then $\mathcal A_{\ell,h}(J)$ is open,
+periodic and avoids distance one. Its density is
+\begin{equation}\label{eq:density}
+ \delta(\mathcal A_{\ell,h}(J))=\frac{2\vol(J)}{\sqrt3\,\ell^2 h}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Two interior points at distance one would allow a small displacement
+increasing their distance, contrary to the diameter bound. Between
+neighbouring copies the projection of the difference of two interior
+points onto the prescribed normal is strictly greater than one by
+\eqref{eq:gaps}. Indeed, both support inequalities are strict at interior
+points. In adjacent layers the two supports coincide because the second
+copy is inverted.
+
+For the remaining pairs, the squared horizontal distances in units of
+$\ell^2$ have the forms
+\[
+ i^2+ij+j^2,\qquad i^2+ij+j^2+i+j+\tfrac13,\qquad i,j\in\Z,
+\]
+in the same and in adjacent layers, respectively. The first form is
+congruent to $(i-j)^2$ modulo three and cannot equal two. The second
+equals $(i+j/2+1/2)^2+3(j+1/3)^2/4$, so its minimum $1/3$ occurs
+only at $(0,0),(-1,0),(0,-1)$. Its next value is at least $4/3$.
+Layers two or more apart have vertical separation at least $2h$.
+Thus every remaining centre distance is at least
+\[
+ \min\{\sqrt3\,\ell,\sqrt{4\ell^2/3+h^2},2h\}>1+2(3/5).
+\]
+The radius bound now suffices. Finally, the period cell has volume
+$\sqrt3\,\ell^2h$ and contains two site representatives. Removing the
+boundaries leaves the volumes unchanged.
+\end{proof}
+
+\subsection{The HCP special case}\label{sec:hcp}
+Take
+\begin{equation}\label{eq:parameters}
+ R=\tfrac12,\quad q=\sqrt{3/11},\quad a=7q/8,\quad D=1+2a,
+ \qquad \ell=D,\quad h=D\sqrt{2/3}.
+\end{equation}
+All twelve offsets now have length $D$. Use the corresponding radial
+normals $U=\{b_j\}\cup\{u_{j,\sigma}\}$ with
+$u_{j,\sigma}=d_{j,\sigma}/D$. Define the cutting polytope, the truncated
+ball and the six outward directions by
+\begin{equation}\label{eq:K}
+ P=\bigcap_{v\in U}\{x:\langle v,x\rangle\le a\},\qquad
+ K=B(0,R)\cap P,\qquad W=\{-u_{j,\sigma}\}.
+\end{equation}
+Every convex body $J\subset P\cap B(0,q)$ of diameter at most one
+satisfies Lemma~\ref{lem:placement}, since $2a=D-1$ and $q<3/5$.
+Write $d(J)=\sqrt2\,\vol(J)/D^3$ for its HCP density.
+
+The twelve cuts of $K$ face the HCP neighbours. For each $w\in W$ the
+interlayer cut facing $-w$ allows us to add the opposite apex $qw$.
+The convex hull of $K$ and these six apices is $H$
+(Figure~\ref{fig:hull}). Adding one
+auxiliary ball on each apex axis and taking the convex hull gives $F_0$.
+Finally, we let the ball centres run along these axes, take the hull
+and intersect it with $P$ to obtain $F_*$. The following result
+summarizes the geometric construction.
+
+\begin{theorem}\label{thm:hcp}
+The compact convex bodies $K\subsetneq H\subsetneq F_0\subsetneq F_*$
+defined in \eqref{eq:K} and Appendices~\ref{sec:hull}--\ref{sec:sweeps}
+give HCP placements avoiding distance one. Their densities satisfy
+\[
+ \begin{gathered}
+ 0.09903342587779798<d(H)<0.09903343609890079,\\
+ d(F_*)>d(F_0)>0.0990344.
+ \end{gathered}
+\]
+\end{theorem}
+The enclosure~\eqref{eq:hullcert} and
+Propositions~\ref{prop:hull-body}, \ref{prop:fixed-caps},
+\ref{prop:sweep-body} and~\ref{prop:sweep-strict} prove the theorem.
+The numerical estimate $d(F_*)\approx0.09903830$ in
+Appendix~\ref{sec:mesh} has no certified error bound.
+
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.95\linewidth]{figures/truncated_and_hull.pdf}
+ \caption{The truncated ball $K$ and the six-apex hull $H$.}\label{fig:hull}
+\end{figure}
+
+\section{The radial construction and its certificate}\label{sec:direct}
+We retain the alternating layers of Section~\ref{sec:placement} and
+choose $\ell$ and $h$ independently. The shape is specified by a finite
+list of points in a symmetry chamber. This construction has no prescribed
+inner ball or apices.
+
+\subsection{One chamber determines the component}
+Write $\Phi(x,y,z)=(x,\sqrt3\,y,z)$ for the map to physical coordinates
+and $\|p\|_\Phi=\|\Phi(p)\|$. Thus
+$\|(x,y,z)\|_\Phi^2=x^2+3y^2+z^2$. For the radial construction we use
+the integer parameters
+\begin{equation}\label{eq:rad-parameters}
+ (T,X,H_{\rm lay},m,n)=(10^{11},191619999200,155118261200,155929912,10^8).
+\end{equation}
+The spacings and the slope parameter are
+\[
+ \ell=X/T=1.916199992,\qquad h=H_{\rm lay}/T=1.551182612,\qquad
+ \mu=m/n=1.55929912.
+\]
+The radial search of Section~\ref{sec:search} produces a set $\mathcal V$
+of $422\,779$ integer triples $p=(x,y,z)$ representing the points
+$\Phi(p)/T$. We check that each triple is nonzero and lies in the chamber
+\[
+ \mathcal C=\{(x,y,z):x\ge3|y|,\ z\ge0\}.
+\]
+Its physical image lies above the horizontal plane between azimuths
+$-30^\circ$ and $30^\circ$. Let $\mathcal G$ be the group generated in
+physical space by rotation through $120^\circ$ about the vertical axis
+and the two reflections changing the signs of the first and third
+coordinates separately. It contains the reflections in the three walls
+of $\Phi(\mathcal C)$. Its twelve chamber images tile space with disjoint
+interiors.
+
+To obtain a collection $\mathcal T$ of oriented triangles, start with
+the triangle joining the three points of $\mathcal V$ on the extreme
+rays of the chamber. Add exterior points successively, replacing the
+faces visible from each point by triangles joining it to the boundary
+of the visible region. Define
+\begin{equation}\label{eq:chamberbody}
+ J=\bigcup_{g\in\mathcal G}\ \bigcup_{(a,b,c)\in\mathcal T}
+       g\,\conv\{0,\Phi(a)/T,\Phi(b)/T,\Phi(c)/T\},
+ \qquad E_{\rm rad}=\mathcal A_{\ell,h}(J).
+\end{equation}
+This finite union of tetrahedra has boundary of volume zero. We verify
+its volume directly, without any assumption about convexity or the
+correctness of the hull algorithm.
+
+\subsection{Distances within one copy}
+Put $S=\operatorname{diag}(1,-1,1)$. For $p=(x,y,z)$ and $q=(a,b,c)$
+in $\mathcal C$ we have
+\begin{equation}\label{eq:orbit}
+ \max_{g\in\mathcal G}\|\Phi(p)-g\Phi(q)\|^2
+ =\|p+Sq\|_\Phi^2=(x+a)^2+3(y-b)^2+(z+c)^2.
+\end{equation}
+Indeed, we must maximize the scalar product of $\Phi(p)$ with an
+image of $-\Phi(q)$. For $p$ in the interior of the chamber, reflecting
+an image across a wall it violates strictly increases this product.
+The unique orbit representative in the closed chamber is $\Phi(Sq)$,
+obtained by reflecting $-\Phi(q)$ in the first and third coordinates.
+Continuity gives the same formula on the walls.
+
+We apply~\eqref{eq:orbit} to all pairs in $\mathcal V$, including
+self-pairs. To check whole groups of pairs at once, write
+\[
+ \|p+Sq\|_\Phi^2=2\|p\|_\Phi^2+2\|q\|_\Phi^2-\|p-Sq\|_\Phi^2 .
+\]
+For each of two groups take its largest squared norm, and bound the
+subtracted term below by the squared distance between boxes enclosing
+the first group and the $S$-image of the second. A pair of boxes can
+be discarded if this upper bound is at most the largest value already
+found. Otherwise we split a box or test the remaining
+pairs directly. The resulting exact maximum is
+\[
+ \max_{p,q\in\mathcal V}\frac{\|p+Sq\|_\Phi^2}{T^2}
+ =\frac{249999999698839935709}{250000000000000000000}<1 .
+\]
+The separate test $25\|p\|_\Phi^2<9T^2$ covers distances to the
+origin. Each pair of points in $J$ consists of convex combinations
+of the tested vertices and the origin. The triangle inequality gives
+$\diam J<1$, and convexity of the ball gives $J\subset B(0,3/5)$.
+
+\subsection{Separating neighbouring copies}\label{sec:supports}
+In the orbit of $\Phi(p)$ the greatest absolute first coordinate before division
+by $T$ is $x$, since $|x\pm3y|/2\le x$ in $\mathcal C$.
+The check $2x+T\le X$ therefore gives the horizontal inequalities
+in~\eqref{eq:gaps} by symmetry.
+
+For $d_{0,+}=\tau$ use the unit vector in the direction
+$(1,1/\sqrt3,\mu)$ and for the other five offsets use its corresponding
+$\mathcal G$-images. The line of centres has slope parameter
+$2h/\ell\approx1.61902$, so $\mu=1.55929912$ tilts the normal towards
+the horizontal. In integer coordinates the relevant linear functional is
+$L(x,y,z)=n(x+y)+mz$. The possible horizontal terms divided by $n$
+are $x+y,-x+y,-2y$, of which $x+y$ is largest in $\mathcal C$.
+Since $z\ge0$, a common upper bound over the orbits and their tetrahedra is
+\[
+ M=\max_{p\in\mathcal V} L(p)=8779643633103561832.
+\]
+The offset $\tau$ has coordinates $(X/2,X/6,H_{\rm lay})$ in this system.
+Consequently the physical gap along the prescribed normal is
+$\Gamma/(T\sqrt{12n^2+9m^2})$, where
+\[
+ \Gamma=2nX+3mH_{\rm lay}-6M=58208868496905672208 .
+\]
+The integer test $\Gamma^2\ge(12n^2+9m^2)T^2$ proves the required
+gap of at least one. Lemma~\ref{lem:placement} now gives unit-distance
+avoidance, including for all more distant copies.
+
+\subsection{Counting volume without overlap}\label{sec:coverage}
+We check three properties of $\mathcal T$ using integer arithmetic.
+\begin{enumerate}
+\item Every triangle $(a,b,c)$ has vertices in $\mathcal V$ and satisfies
+      $\det(a,b,c)>0$.
+\item Directed edges cancel against their reversals with multiplicity,
+      except for edges with both endpoints on a common chamber wall.
+\item The ray through $(17,2,13)$ lies in the interior of exactly one
+      triangular cone and on no cone boundary. Replacing each column
+      of $(a,b,c)$ in turn by the ray vector gives the three determinant
+      signs required by Cramer's rule.
+\end{enumerate}
+Project the triangles radially onto $x+z=1$ in $\mathcal C$. The
+denominators are positive, so all projected triangles have the same
+orientation. At a transverse crossing of an interior edge the changes
+in covering multiplicity cancel by the second check. Any two generic
+points of the section can be joined by a path avoiding the finitely
+many vertices and isolated edge intersections and crossing the edges
+transversely. Thus the multiplicity is constant off the edges, and
+the ray test makes it one. In particular the tetrahedra have disjoint
+interiors and their volumes add.
+
+\paragraph{Exact density of the radial construction.}
+The $844\,715$ triangles give the integer sum
+\[
+ \Sigma=\sum_{(a,b,c)\in\mathcal T}\det(a,b,c)
+        =141682828264693963473937569462125 .
+\]
+Each determinant contributes $\sqrt3/(6T^3)$ times its value to the
+volume in one chamber. With twelve chambers and two sites per period,
+\[
+ \vol(J)=\frac{2\sqrt3\,\Sigma}{T^3},\qquad
+ \vol(\R^3/\Lambda)=\frac{\sqrt3\,X^2H_{\rm lay}}{T^3},\qquad
+ \delta(E_{\rm rad})=\frac{4\Sigma}{X^2H_{\rm lay}} .
+\]
+Substitution of~\eqref{eq:rad-parameters} gives
+\begin{equation}\label{eq:rad-density}
+ \delta(E_{\rm rad})=
+ \frac{66674272124561865164205915041}{670078479496634757817092608000}
+ >0.099502183945151.
+\end{equation}
+
+In the diameter calculation each coordinate has absolute value at most
+$10^{13}$, so the squared quantities are below $10^{28}$ and fit in
+signed 128-bit integers. We use arbitrary-precision integers for the
+support, determinant and density calculations.
+
+\section{Choosing the chamber radii}\label{sec:search}
+\subsection{Why the truncated ball cannot be retained}
+Consider the horizontal unit vector $e=(\sqrt3/2,-1/2,0)$. In the
+HCP construction, both $\pm e/2$ belong to $K$. Indeed, the largest
+projection of either point onto a horizontal neighbour direction is
+$\sqrt3/4<a$, and the projection onto an interlayer direction is at
+most $1/(2\sqrt3)<a$.
+
+The two horizontal boundary rays of the chamber each contain a vertex
+of the radial construction. Reflecting one of these vertices in the
+plane $x=0$ gives the pair $r_+e$ and $-r_-e$ in $J$, where
+\[
+ r_+=\frac{2\cdot44168396442}{\sqrt3\,T}\approx0.503780,\qquad
+ r_-=\frac{2\cdot42973685094}{\sqrt3\,T}\approx0.496217 .
+\]
+In particular $r_+>1/2$. A diameter-one body containing $K$ cannot
+contain $r_+e$, since its distance from $-e/2$ exceeds one. Thus even
+in the horizontal plane the new body uses freedom unavailable to any
+enlargement of $K$.
+
+Figure~\ref{fig:profile} plots the distance from the origin to the
+boundary along $e\cos\theta+(0,0,1)\sin\theta$. The ray turns from $e$
+through the vertical at $90^\circ$ to $-e$. The solid curve samples
+the edges of the triangulation on the two vertical chamber walls.
+The dashed curve follows from~\eqref{eq:K}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.07cm,y=.057cm,font=\small,line join=round]
+ % Coordinates below are (angle in degrees, 1000*(radius-1/2)).
+ % For J, intersect the ray with the wall edges of the radial triangulation.
+ % On x = +/-3y, after folding into the section, a triple projects to
+ % (-2*sqrt(3)*y,z)/T. For K intersect the ray with (K) above.
+ \foreach \y/\r in {-50/0.45,-40/0.46,-30/0.47,-20/0.48,-10/0.49,
+                     0/0.50,10/0.51,20/0.52,30/0.53}{
+   \draw[black!14] (0,\y)--(180,\y);
+   \node[left] at (0,\y) {$\r$};
+ }
+ \foreach \t in {0,30,...,180}{
+   \draw[black!12] (\t,-50)--(\t,30);
+   \node[below] at (\t,-50) {$\t^\circ$};
+ }
+ \draw[black!45] (0,30)--(0,-50)--(180,-50);
+ \draw[patchred,line width=1.1pt,dash pattern=on 4pt off 2pt] plot coordinates {
+    (0,0.000) (101.315,0.000) (102,-2.604) (104,-9.662) (106,-15.942) (108,-21.487)
+    (110,-26.336) (112,-30.521) (114,-34.071) (116,-37.007) (118,-39.349) (120,-41.111)
+    (122,-42.303) (124,-42.935) (126,-43.008) (128,-42.525) (130,-41.481) (132,-39.870)
+    (134,-37.683) (136,-34.906) (138,-31.520) (140,-27.506) (142,-22.835) (144,-17.478)
+    (146,-11.396) (148,-4.549) (149.213,-0.001) (180,0.000)
+ };
+ \draw[sphereblue,line width=1.2pt] plot coordinates {
+    (0,3.780) (2,3.814) (4,3.907) (6,4.058) (8,4.264) (10,4.521)
+    (12,4.822) (14,5.166) (16,5.546) (18,5.971) (20,6.436) (22,6.949)
+    (24,7.519) (26,8.149) (28,8.854) (30,9.649) (32,10.536) (34,11.540)
+    (36,12.674) (38,13.950) (40,15.395) (42,17.031) (44,18.879) (46,20.965)
+    (48,23.311) (49,24.563) (50,24.482) (51,23.868) (52,23.062) (54,21.211)
+    (56,19.205) (58,17.110) (60,14.954) (62,12.628) (64,10.329) (66,8.309)
+    (68,6.556) (70,5.055) (72,3.789) (74,2.742) (76,1.896) (78,1.237)
+    (80,0.739) (82,0.393) (84,0.172) (86,0.054) (88,0.008) (90,-0.001)
+    (92,-0.010) (94,-0.068) (96,-0.245) (98,-0.633) (100,-1.376) (101,-1.966)
+    (102,-2.825) (103,-6.508) (104,-10.154) (106,-16.852) (108,-22.795) (110,-28.025)
+    (112,-32.579) (114,-36.486) (116,-39.773) (118,-42.460) (120,-44.564) (122,-46.098)
+    (124,-47.072) (126,-47.491) (128,-47.359) (130,-46.675) (132,-45.433) (134,-43.627)
+    (136,-41.246) (138,-38.274) (140,-34.693) (142,-30.479) (144,-25.606) (146,-20.038)
+    (148,-13.740) (149,-12.427) (150,-11.581) (151,-10.864) (152,-10.237) (154,-9.169)
+    (156,-8.292) (158,-7.550) (160,-6.912) (162,-6.353) (164,-5.858) (166,-5.416)
+    (168,-5.021) (170,-4.673) (172,-4.372) (174,-4.124) (176,-3.940) (178,-3.823)
+    (180,-3.783)
+ };
+ \node[above left] at (1,34) {Radius};
+ \node[below] at (90,-57) {Angle $\theta$ from $e$};
+ \draw[sphereblue,line width=1.2pt] (109,24)--(119,24);
+ \node[right,sphereblue] at (120,24) {Optimized body $J$};
+ \draw[patchred,line width=1.1pt,dash pattern=on 4pt off 2pt] (109,16)--(119,16);
+ \node[right,patchred] at (120,16) {Truncated ball $K$};
+\end{tikzpicture}
+\caption{Radial profiles of $J$ and $K$ in the vertical plane through $e$.}\label{fig:profile}
+\end{figure}
+
+\subsection{From radial samples to a certificate}
+For each direction $v_i$ in a grid of latitude bands on the chamber
+choose a radius $r_i$. A patch of solid angle $w_i$ contributes
+approximately $w_i r_i^3/3$ to the volume. The search linearizes the
+sum of these contributions and the nearly active squared-distance
+constraints~\eqref{eq:orbit} in the radial increments. The two support
+planes bound each radius separately. After each linear program the
+search checks for new pairs that violate the diameter constraint.
+The solution on a coarse grid supplies initial radii on a finer one.
+
+The final refinement uses 512 latitude bands. After eight linearized
+steps it contracts the endpoints of remaining conflicting pairs.
+For each outer triangle the insertion procedure then tries moving its
+centroid along the outward normal. It limits the displacement using
+the chamber walls, the separating planes and the diameter constraints.
+It considers candidates in decreasing order of triangle area times
+available displacement, checking against earlier insertions as well.
+After two passes it rounds the coordinates inward to an integer grid.
+The verification in Section~\ref{sec:direct} uses only the final integer points.
+
+Table~\ref{tab:search} groups the runs by spacings $\ell,h$ and slope
+$\mu$. The column headed \emph{Passes} counts rounds of vertex insertion.
+We round the certified densities down.
+
+\begin{table}[htbp]\centering
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\ell$ & $h$ & $\mu$ & Bands & Passes & Strict lower bound\\
+\midrule
+1.916112696 & 1.555177363 & 1.57151156 & 216 & 0 & 0.099495196276744\\
+\midrule
+1.916079992 & 1.551253300 & 1.55972305 & 216 & 0 & 0.099500488461475\\
+            &             &            & 288 & 0 & 0.099501271410833\\
+            &             &            & 288 & 2 & 0.099502012309531\\
+            &             &            & 480 & 1 & 0.099502096091190\\
+\midrule
+1.916199992 & 1.551182612 & 1.55929912 & 512 & 1 & 0.099502123766516\\
+            &             &            & 512 & 2 & 0.099502183945151\\
+\bottomrule
+\end{tabular}
+\caption{Certified lower bounds from the radial search.}\label{tab:search}
+\end{table}
+
+The first two runs use the same sequence of
+72, 144 and 216 bands and the same solver settings. Changing the
+spacings and slope raises the certified density by about
+$5.29\times10^{-6}$. With the second set of parameters held fixed,
+refinement and insertion give a further gain of about $1.61\times10^{-6}$
+by the fifth row. The last two rows use the parameters
+in~\eqref{eq:rad-parameters}. The second insertion pass alone adds
+about $6.02\times10^{-8}$.
+
+\section{Optimizing paired supporting planes}\label{sec:flex}
+For a convex body $C$, the width in direction $u$ is
+$h_C(u)+h_C(-u)$. The greatest width equals the diameter. Indeed, the
+projection of any segment is at most its length, and a diameter segment
+projects to its full length along its own direction. This gives a second
+way to search for a large body of diameter at most one.
+
+\subsection{The support variables}
+Work in physical coordinates in the chamber
+$\mathcal W=\Phi(\mathcal C)=\{(x,y,z):x\ge\sqrt3|y|,\ z\ge0\}$.
+Keep the group $\mathcal G$ and reflection $S$ of Section~\ref{sec:direct}.
+If $C$ is $\mathcal G$-invariant, then $h_C(-u)=h_C(Su)$ because
+$-S\in\mathcal G$. Thus we can control a width using two directions
+in the same chamber. For a sampled unit vector $u\in\mathcal W$ with
+positive second coordinate, impose the two limits
+\begin{equation}\label{eq:paired}
+ h_C(u)\le\tfrac12+\eta_u,\qquad h_C(Su)\le\tfrac12-\eta_u .
+\end{equation}
+Increasing $\eta_u$ moves one plane out and the other in by the same
+amount. Directions fixed by $S$ have support at most $1/2$.
+The horizontal separating plane supplies its own tighter limit.
+
+The search also varies the horizontal and oblique support limits $a_f,b_f$
+and the angle $\theta$ of the oblique normal from the vertical. Put
+\[
+ v=\frac{\sin\theta}{\sqrt3},\qquad \gamma=\cos\theta,\qquad
+ n_\theta=(3v/2,\sqrt3\,v/2,\gamma).
+\]
+Then $n_\theta\cdot\tau=v\ell+\gamma h$. Setting both gaps in
+\eqref{eq:gaps} equal to one gives the spacings used during the search,
+\begin{equation}\label{eq:flex-spacing}
+ \ell=1+2a_f,\qquad h=(1+2b_f-v\ell)/\gamma .
+\end{equation}
+The trial polytope is the intersection of the chamber with the
+separating and sampled half-spaces. We find its vertices by taking a
+polar hull about $O=(1/5,0,1/5)$.
+
+For chamber volume $V_f$, the objective is
+$\log V_f-2\log\ell-\log h$, the logarithm of the density up to a
+constant. Moving a face out by a small distance adds its area times that
+distance to first order. Thus the derivative of $V_f$ with respect to
+$\eta_u$ is the difference of the two face areas. Rotating the oblique
+plane at fixed offset contributes
+$-n_\theta'\cdot\int_F p\,dA$ on its face $F$. The L-BFGS-B optimizer
+uses these derivatives, interpolating the offsets onto successively
+finer grids. The final grid has $1\,100$ latitude bands and $256\,961$
+paired variables.
+
+\subsection{Repairing the diameter before rounding}
+Constraints~\eqref{eq:paired} cover finitely many directions. Before
+the diameter correction the apparent density is about $0.09950229089$,
+but the greatest vertex distance is about $1.00000051832$. The excess
+matters at the precision of the comparison with~\eqref{eq:rad-density}.
+
+For each trial vertex $p_i$ define
+\[
+ m_i=\max\{1,\max_j\|p_i+Sp_j\|\},\qquad \widehat p_i=p_i/m_i .
+\]
+If all original norms are at most one, these replacements repair every
+pair. For a given pair put $M=\max\{1,\|p_i+Sp_j\|\}$. At the four
+corners of $[0,1/M]^2$ the function
+$(s,t)\mapsto\|s p_i+t Sp_j\|$ is at most one. By convexity it is at
+most one throughout that square, which contains $(1/m_i,1/m_j)$.
+The construction leaves a small inward margin, rounds the repaired
+vertices to integers and fits the spacings to their actual supports.
+The proof below uses only the resulting integer coordinates and parameters.
+
+\subsection{The integer witness and its separating planes}\label{sec:flex-data}
+For the construction in Theorem~\ref{thm:main}, the coordinate scale,
+spacings and tilt are determined by the integers
+\[
+ (N,d,H_f,k_1,k_2)=(500000000,958150734,775560934,190522134,10^9).
+\]
+The scale of the second coordinate differs from that in
+Section~\ref{sec:direct}. An integer triple $P=(X,Y,Z)$ represents
+\begin{equation}\label{eq:flex-coords}
+ p=\Psi(P)=\frac{1}{N}(X,Y/\sqrt3,Z).
+\end{equation}
+The search gives $602\,735$ points after correction and rounding.
+Let $\mathcal P$ consist of these points together with
+$O=\Psi(N/5,0,N/5)$. With $\ell=d/N=1.916301468$ and
+$h=H_f/N=1.551121868$, put
+\[
+ C_f=\conv\Bigl(\bigcup_{g\in\mathcal G}g\mathcal P\Bigr),\qquad
+ E_{\rm sup}=\mathcal A_{\ell,h}(C_f).
+\]
+Figure~\ref{fig:flex-radius}(a) shows the component $C_f$ of
+Theorem~\ref{thm:main} in orthographic projection from the same
+direction as in Figure~\ref{fig:hull}. For each unit direction $u$,
+the colour in panel~(b) gives the radius
+$\rho_f(u)=\max\{r\ge0:ru\in C_f\}$. The Lambert equal-area map
+places the north pole at the centre and the equator at the rim.
+Reflection across the equatorial plane gives the lower hemisphere.
+Contours are spaced by $0.005$, with the bold line marking $\rho_f=1/2$.
+
+The dot in both panels marks the same vertex, one of the six farthest
+from the origin. Its direction $u$ has azimuth $-30^\circ$ and elevation about
+$49.29^\circ$. The radii in opposite directions are
+$\rho_f(u)\approx0.52493$ and $\rho_f(-u)\approx0.45369$.
+
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.98\linewidth]{figures/flex_radius.pdf}
+ \caption{The optimized body $C_f$ and its radius map.}\label{fig:flex-radius}
+\end{figure}
+
+To obtain a unit normal with rational parameters, set
+\[
+ t=k_1/k_2,\qquad v=\frac{2t}{1+3t^2},\qquad
+ \gamma=\frac{1-3t^2}{1+3t^2}.
+\]
+Then $3v^2+\gamma^2=1$. The angle from the vertical is approximately
+$36.52516^\circ$, compared with $35.26439^\circ$ for an HCP
+centre-line normal. In the notation of Section~\ref{sec:supports},
+$\mu=2\gamma/(3v)\approx1.559055862$.
+
+For every point we check $X\ge |Y|$, $Z\ge0$, $\|\Psi(P)\|\le3/5$ and
+$2X\le d-N$. The oblique gap condition
+$2n_\theta\cdot\Psi(P)\le v\ell+\gamma h-1$ becomes
+\begin{equation}\label{eq:flex-gap}
+ V(3X+Y)+2GZ\le Vd+GH_f-BN,\qquad
+ \begin{aligned}
+ V&=2k_1k_2,\\
+ G&=k_2^2-3k_1^2,\\
+ B&=k_2^2+3k_1^2 .
+ \end{aligned}
+\end{equation}
+Both $(1,0,0)$ and $n_\theta$ belong to $\mathcal W$. The reflection
+argument of~\eqref{eq:orbit} shows that their scalar products with any
+orbit are maximized at its chamber representative. The support bounds
+therefore extend to the full convex hull and, by symmetry, to every
+neighbour in~\eqref{eq:gaps}.
+
+\subsection{An integer diameter check}
+Write $\|P\|_*^2=3X^2+Y^2+3Z^2$ and let $\langle\cdot,\cdot\rangle_*$
+be the corresponding inner product. By~\eqref{eq:orbit}, the required
+test for two integer triples is
+\[
+ \|P_i+SP_j\|_*^2
+ =3(X_i+X_j)^2+(Y_i-Y_j)^2+3(Z_i+Z_j)^2\le3N^2 .
+\]
+This includes self-pairs and all pairs involving $O$. Completing the
+square gives a bound for a whole block of pairs. For any integer vector
+$w$ we have
+\begin{align*}
+ \|P+SQ\|_*^2
+ &\le 2\bigl(\|P\|_*^2-\langle w,P\rangle_*\bigr)
+      +2\bigl(\|Q\|_*^2+\langle w,SQ\rangle_*\bigr)+\|w\|_*^2 .
+\end{align*}
+The difference between the two sides is $\|P-SQ-w\|_*^2$.
+For each pair of blocks choose $w$ as the difference of their rounded
+box centres after reflecting the second by $S$. Maximize the two
+parentheses separately. If the resulting upper bound is below $3N^2$,
+discard the block pair. Otherwise subdivide or enumerate its pairs.
+
+The coordinate checks give $\|P\|_\infty\le0.6N$ and
+$\|w\|_\infty\le1.2N$. Even the sum of the absolute terms is bounded by
+$7(4\cdot0.6^2+4\cdot1.2\cdot0.6+1.2^2)N^2<2^{63}$,
+so signed 64-bit arithmetic suffices for this test. The larger support
+and determinant calculations use arbitrary-precision integers.
+
+An independent exhaustive check enumerates all
+$181\,645\,644\,216$ unordered pairs and gives the maximum squared
+physical distance
+\[
+ \frac{749999998104608220}{750000000000000000}<1.
+\]
+Convexification preserves the diameter and radius bounds.
+Lemma~\ref{lem:placement} now shows that $E_{\rm sup}$ avoids distance one.
+
+\subsection{A certified volume inside the convex hull}
+We use triangles with vertices in $\mathcal P$, including triangles
+on the chamber walls, and take cones from the reference point $O$.
+For each triangle subtract $(N/5,0,N/5)$ from its three integer vertices.
+Order the resulting vectors $a,b,c$ so that $\det(a,b,c)>0$,
+rejecting zero determinants. We check that each directed
+edge occurs with the same multiplicity as its reversal.
+
+Radial projection from the translated origin onto the unit sphere in
+integer coordinates maps each triangle one-to-one onto a positively oriented
+spherical triangle. At a generic transverse crossing of projected edges,
+the changes of covering multiplicity cancel, including for coincident
+arcs. Paths can avoid vertices and isolated edge intersections, so the
+multiplicity is constant off the edges. The ray with direction
+$(104729,130363,155921)$ meets exactly one triangle interior and no
+edge, as checked by the three determinants of Cramer's rule.
+Thus the tetrahedra have disjoint interiors. They lie in
+$\conv(\mathcal P)\subset\mathcal W$, so their twelve symmetry images
+also have disjoint interiors across chambers.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The $1\,205\,466$ oriented triangles have determinant sum
+$\Sigma_f=53134624826984990285104647$.
+The map~\eqref{eq:flex-coords} has Jacobian $1/(\sqrt3\,N^3)$, so
+the tetrahedra give $\vol(C_f)\ge 12\Sigma_f/(6\sqrt3\,N^3)$.
+By~\eqref{eq:density},
+\[
+ \delta(E_{\rm sup})\ge\frac{4\Sigma_f}{3d^2 H_f}
+ =\frac{17711541608994996761701549}{178001477392697784017339526}
+ >0.099502216882844. \qedhere
+\]
+\end{proof}
+The fraction counts only the certified tetrahedra. The convex hull
+could contain additional volume.
+
+\subsection{Fixed placement and comparison of certificates}
+To isolate the effect of placement, we construct a second body from
+$67\,083$ chamber points. We test it first at the regular HCP placement
+with $\ell_0=1.9141823096$, $h_0=\ell_0\sqrt{2/3}$ and $v_0=1/3$,
+then with spacings and tilt fitted to the same rounded points.
+The regular placement requires
+\[
+ 2X\le(\ell_0-1)N,\qquad
+ 3X+Y+2\sqrt6\,Z\le3(\ell_0-1)N .
+\]
+For the second inequality we check that $3(\ell_0-1)N-3X-Y$ is
+nonnegative before squaring. With $\Sigma_0$ the determinant sum
+for this body, the volume argument gives
+$\delta^2\ge 8\Sigma_0^2/[3(N\ell_0)^6]$.
+
+Point counts in Table~\ref{tab:flex} exclude the cone centre $O$.
+Refitting the placement alone raises the first bound by about
+$1.77\times10^{-7}$. The last two runs optimize shape and placement
+together. The bound in Theorem~\ref{thm:main} exceeds~\eqref{eq:rad-density}
+by about $3.29376928\times10^{-8}$.
+
+\begin{table}[htbp]\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Placement & Chamber points & Strict lower bound\\
+\midrule
+Regular HCP & $67\,083$ & 0.099445727592794\\
+Same body with refitted placement & $67\,083$ & 0.099445905018691\\
+\midrule
+Flexible & $4\,336$ & 0.099495326254468\\
+Flexible & $602\,735$ & 0.099502216882844\\
+\bottomrule
+\end{tabular}
+\caption{Certified lower bounds from the supporting-plane search.}\label{tab:flex}
+\end{table}
+
+One vertex illustrates the change of shape at fixed placement.
+Take $(X,Y,Z)=(190446460,-189545232,127428785)$ and
+$p=\Psi(X,Y,Z)$. Then $0.5078<\|p\|<0.5079$. Among the twelve
+HCP normals in $U$, the largest projection of $-p/(2\|p\|)$ is
+\[
+ \frac{1}{2N\|p\|}\max\left\{X,\frac{3X-Y+2\sqrt6\,Z}{6}\right\}
+ <0.455<(\ell_0-1)/2 .
+\]
+Thus the truncated ball at this spacing contains $-p/(2\|p\|)$,
+whose distance from $p$ is greater than one. Including $p$ requires
+giving up part of that ball.
+
+Figure~\ref{fig:flex-section} plots $10^3$ times the change in
+radius relative to the half-unit ball cut at
+$(\ell_0-1)/2=0.4570911548$. The section runs from azimuth $30^\circ$
+through the vertical to the opposite ray.
+
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.92\linewidth]{hcp_flex/section.pdf}
+ \caption{Change in radius at fixed HCP spacing.}\label{fig:flex-section}
+\end{figure}
+
+\section{Upper bounds with fixed periods and normals}\label{sec:upper}
+Table~\ref{tab:upper} fixes $(\ell,h,\mu)$ as in the last two groups of
+Table~\ref{tab:search}. Its bounds do not apply to the parameters
+of Section~\ref{sec:flex} or to $m_1(\R^3)$ in general.
+
+Allow two bounded measurable sets $A_0,B_0$ of diameter at most one,
+repeated by translations at the even and odd sites of
+Section~\ref{sec:placement}, respectively. Use the six horizontal
+normals $b_j$ and the six oblique normals from
+Section~\ref{sec:supports}, reversing the latter for offsets from
+odd sites to even sites. For each of these directed neighbour pairs,
+let $P_0,R_0$ be the two sets in local coordinates, $d$ the offset and
+$u$ the prescribed unit normal. Require the support gap
+\begin{equation}\label{eq:directed}
+ h_{P_0}(u)+h_{R_0}(-u)\le u\cdot d-1 .
+\end{equation}
+In the \emph{symmetric case}, $A_0$ is $\mathcal G$-invariant and
+$B_0=-A_0$. The \emph{two-body case} allows different shapes and
+orientations.
+
+\begin{theorem}\label{thm:upper}
+Under the stated hypotheses the periodic density is strictly less
+than the corresponding entry in Table~\ref{tab:upper}.
+\end{theorem}
+
+\begin{table}[htbp]\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\ell$ & $h$ & $\mu$ & Symmetric & Two-body\\
+\midrule
+1.916079992&1.551253300&1.55972305&0.099557016219805&0.099594\\
+1.916199992&1.551182612&1.55929912&0.099590900057258&0.099630\\
+\bottomrule
+\end{tabular}
+\caption{Strict upper bounds on density for fixed periods and normals.}\label{tab:upper}
+\end{table}
+
+\subsection{Reduction to a convex set in one chamber}
+Start with the symmetric case. In this subsection and the next we work
+with triples $(x,y,z)$ representing $\Phi(x,y,z)$ in physical space,
+with the factor $1/T$ already applied. In $\mathcal C$, the horizontal
+and oblique conditions~\eqref{eq:directed} give
+\begin{equation}\label{eq:planes}
+ x\le A=\frac{\ell-1}{2},\qquad
+ x+y+\mu z\le f=\frac{2\ell+3\mu h-\sqrt{12+9\mu^2}}{6}.
+\end{equation}
+Comparing each point with the image $(-x,y,-z)$ gives
+$x^2+z^2\le1/4$. Since $|y|\le x/3$, all coordinates are bounded
+in absolute value by $1/2$, and $\|(x,y,z)\|_\Phi<1$.
+
+Let $D_0$ be the closed convex hull of the chamber portion of
+$\Phi^{-1}(A_0)$ and the origin. Adding zero and taking convex hulls
+preserve the diameter condition across all symmetry images and the
+inequalities~\eqref{eq:planes}. Write $V$ for ordinary volume in these
+triple coordinates. The physical volume factor $\sqrt3$ cancels
+against the same factor in the period volume, so the density is at most
+$24V(D_0)/(\ell^2h)$.
+
+\subsection{An upper bound from supporting triangles}
+For the first row of Table~\ref{tab:upper}, we use a reference
+polytope $C_0$ formed as the convex hull of the origin and $1\,098$
+rational points in $\mathcal C$. We check that the plane of each of
+the $2\,065$ non-wall triangles supports $C_0$. The coverage test of
+Section~\ref{sec:coverage} then proves that these triangles cover the
+outer surface up to area zero, apart from the chamber walls.
+
+For a triangle $(a_i,b_i,c_i)$ in the scaled triple coordinates put
+$s_i=(b_i-a_i)\times(c_i-a_i)/2$ and choose $p_i\in D_0$ maximizing
+$s_i\cdot p_i$. Minkowski's first inequality gives
+\begin{equation}\label{eq:minkowski}
+ Q=\sum_i s_i\cdot p_i\ \ge\ 3V(C_0)^{2/3}V(D_0)^{1/3}.
+\end{equation}
+Indeed, differentiate the Brunn--Minkowski lower bound for
+$V(C_0+tD_0)$ at $t=0^+$. The first variation is the sum over facets
+of their areas times the supports of $D_0$ in the outer normal
+directions. Edges and vertices contribute only $O(t^2)$, and the
+chamber walls give zero because $0\in D_0\subset\mathcal C$.
+
+The diameter constraint gives a family of linear inequalities.
+Since $-Sp_j$ is a symmetry image of $p_j$, any covector $v=(a,b,c)$
+with $a^2+b^2/3+c^2\le1$ satisfies
+\[
+ v\cdot(p_i+Sp_j)\le\|p_i+Sp_j\|_\Phi\le1.
+\]
+We form a nonnegative rational combination of $5\,334$ such inequalities
+and $825$ plane inequalities from the chamber walls and~\eqref{eq:planes}.
+The components of $v$ are multiples of $10^{-12}$ and the multipliers
+are multiples of $10^{-15}$. We check the dual norm of each $v$ and
+relax the oblique
+support limit using $f\le0.8781379354277958$, verified by squaring.
+Write the weighted sum as $\sum_i u_i\cdot p_i\le B$. The coordinate
+bounds give
+\[
+ Q\le Q_*:=B+\tfrac12\sum_i\|s_i-u_i\|_1.
+\]
+Thus any error in matching the target coefficients is charged explicitly.
+Substitution in~\eqref{eq:minkowski} gives the rational upper bound
+\[
+ U_0=\frac{24Q_*^3}{27\ell^2h\,V(C_0)^2}<0.099557016219805 .
+\]
+
+Use primes for the second row of Table~\ref{tab:upper}. With
+$L=1.00014$ we check by rational arithmetic that
+\[
+ A'\le LA,\qquad \mu'\le\mu,\qquad f'+(\mu-\mu')/2\le Lf .
+\]
+As $z\le1/2$, dividing the primed comparison body by $L$ makes it
+feasible for the first row. Accounting for both volume scaling and
+the change in cell size gives the second symmetric bound
+\[
+ U_0 L^3\frac{\ell^2h}{(\ell')^2 h'}<0.099590900057258 .
+\]
+
+\subsection{Allowing different bodies at the two sites}
+Return to physical coordinates and let $(\ell,h,\mu)$ denote either
+row. We may take closed convex hulls of $A_0,B_0$, since this preserves
+diameters and supports and can only increase their volumes.
+For nonempty sets, form the Minkowski averages
+\[
+ D_1=\tfrac12(A_0+(-B_0)),\qquad
+ J_*=\tfrac1{12}\sum_{g\in\mathcal G}gD_1 .
+\]
+Both have diameter at most one. For an oblique offset from an even
+site we have
+$2h_{D_1}(u)=h_{A_0}(u)+h_{B_0}(-u)\le u\cdot d-1$.
+The group permutes these pairs of normals and offsets. In each horizontal
+direction both bodies, and hence $D_1$, have width at most $\ell-1$.
+Averaging over both signs gives $h_{J_*}(b_j)\le(\ell-1)/2$.
+Thus $J_*$ satisfies the symmetric hypotheses.
+
+Let $W_0=\sqrt3\,\ell^2h/2$ be the period volume per site, and put
+$a=(\vol(A_0)/W_0)^{1/3}$, $b=(\vol(B_0)/W_0)^{1/3}$.
+Brunn--Minkowski and the symmetric bounds imply
+\[
+ \frac{a+b}{2}\le\left(\frac{\vol(J_*)}{W_0}\right)^{1/3}<r,
+ \qquad r=0.463473\ \text{or}\ 0.463530
+\]
+in the order of Table~\ref{tab:upper}.
+
+To control the possible imbalance, consider $(A_0-A_0)/2$. Its volume
+is at least $\vol(A_0)$ by Brunn--Minkowski. It lies in $B(0,1/2)$
+and obeys the six horizontal cuts at distance $A=(\ell-1)/2$.
+The removed caps are disjoint since $A>\sqrt3/4$. Applying the same
+argument to $B_0$ and setting $t=1/2-A$ yields
+\[
+ \max(a^3,b^3)\le\frac{\pi}{W_0}
+ \left[\frac16-6t^2\left(\frac12-\frac t3\right)\right]
+ < k_0^3,\qquad k_0=0.46859 .
+\]
+If one body is empty this individual estimate alone suffices. Otherwise
+$r<k_0<2r$, so convexity of the cube on $[0,k_0]$ puts the largest
+sum of cubes under $a+b\le2r$ at $k_0,2r-k_0$, up to order.
+The total density is bounded above by
+\[
+ \frac{a^3+b^3}{2}\le\frac{k_0^3+(2r-k_0)^3}{2}
+ <\begin{cases}
+ 0.099594 &\text{for the first row},\\
+ 0.099630 &\text{for the second row}.
+ \end{cases}
+\]
+We verify the dual bound and both comparisons by rational arithmetic,
+using $\pi<3.1416$ and $\sqrt3>1.73205$ for the individual volume
+bounds. This proves Theorem~\ref{thm:upper}.
+
+\section{Higher dimensions}\label{sec:higher}
+Let $P\subset\R^d$ be a periodic set of sphere centres with minimum
+separation $s$. At $x\in P$ write
+$S_x=\{u:\|u\|=1,\ x+su\in P\}$. A contact $u\in S_x$ is
+\emph{unpaired} if $-u\notin S_x$. As in HCP, one such contact per
+period suffices to enlarge the truncated balls~\cite{UC}.
+
+Rescale the packing so that $s<2$ is sufficiently close to $2$.
+In local coordinates at each centre take the core
+\[
+ K_x=\{y:\|y\|\le 1/2,\quad v\cdot y\le(s-1)/2\quad(v\in S_x)\}.
+\]
+For each contact the two cuts leave a gap of at least one. By
+periodicity, all other pairs of centres are more than $2$ apart.
+If $u$ is unpaired, then $\max_{v\in S_x}(-u)\cdot v<1$, so for $s$
+close enough to $2$ the point $p=-u/2$ satisfies every cut at $x$ strictly.
+The only point of $B(0,1/2)$ at distance one from $p$ is $u/2$, which
+the cut for $u$ excludes. By compactness we can adjoin a small ball
+about $p$ and take the convex hull while preserving all cuts and the
+diameter bound. For a sufficiently small ball, noncontacting copies
+remain more than one unit apart. Repeat the enlargement periodically
+and take interiors. The resulting set avoids distance one and has
+strictly greater density than the cores at the same spacing. This
+gain need not improve the best known lower bound for $m_1(\R^d)$.
+
+Table~\ref{tab:contacts} lists the constructions in~\cite{UC}.
+Contact counts are per centre. For $N$ centres in a period of volume
+$V$, the centre density is $(s/2)^dN/V$. Multiplying by the volume of
+the unit $d$-ball gives the sphere-packing density.
+
+\begin{table}[!htb]\centering
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlll@{}}
+\toprule
+$d$ & Periodic packing & Centre density & Unpaired contacts\\
+\midrule
+ 4 & $D_4$ & $1/8$ & None\\
+ 5 & $D_4$ fibres over $\Z$ & $1/(8\sqrt2)$ & 16 of 40\\
+ 6 & $D_4$ fibres over a triangular lattice & $1/(8\sqrt3)$ & 48 of 72\\
+ 7 & $D_4$ fibres over $D_3/\sqrt2$ & $1/16$ & 64 of 124\\
+ 8 & $E_8$ & $1/16$ & None\\
+\addlinespace[3pt]
+ 9 & Two translates of $D_9$ & $1/(16\sqrt2)$ & 64 of 208\\
+10 & Best's packing & $5/128$ & None\\
+11 & Alternating Witt layers & $577/16384$ & Some between layers\\
+12 & Coxeter--Todd lattice & $1/27$ & None\\
+\addlinespace[3pt]
+13 & Shifted layers from the Witt design & $9/256$ & 288 between layers\\
+14 & Triangular stack of coded layers & $25/(384\sqrt3)$ & Some between layers\\
+15 & Colour switch over $E_7$ & $1/(16\sqrt2)$ & Some between fibres\\
+16 & Barnes--Wall lattice & $1/16$ & None\\
+\addlinespace[3pt]
+17 & Four shifts of a lattice in $\R^{16}$ & $1/16$ & All between adjacent layers\\
+18 & Shifted Bierbrauer--Edel packing & $(3/4)^9$ & Some between components\\
+\addlinespace[3pt]
+19 & Leech projection, six translates & $(\sqrt3/5)(13/15)^{19/2}$ & All\\
+20 & Leech projection, five translates & $(9/10)^{10}/\sqrt5$ & All\\
+21 & Leech projection, four translates & $(2/3)(43/48)^{21/2}$ & All\\
+22 & Leech projection, three translates & $(\sqrt3/2)(11/12)^{11}$ & All\\
+23 & Leech projection, two translates & $\sqrt{2/3}\,(23/24)^{23/2}$ & All\\
+24 & Leech lattice & $1$ & None\\
+\bottomrule
+\end{tabular*}
+\caption{Unpaired contacts in dimensions $4$--$24$.}\label{tab:contacts}
+\end{table}
+
+At the best known sphere-packing densities~\cite{LiB}, 15 of the 21
+dimensions in the table admit unpaired contacts.
+For $d=5,6,7$ the examples have $40,72,124$ cuts per centre, compared
+with $40,72,126$ for $D_5,E_6,E_7$, respectively. For $s$ sufficiently
+close to $2$ the removed caps are disjoint, so enlargement gives a
+strict gain over the corresponding lattice cores~\cite{UC}.
+In dimensions $19$--$23$ every contact in the indicated projections
+of the Leech lattice is unpaired~\cite{UC,Antipode,Chen}.
+
+In dimensions $8$ and $24$ every optimal periodic packing is a lattice
+up to translation~\cite{Viazovska,CKMRV}, so all contacts are paired.
+Two preprints report the same conclusion for $D_4$ in dimension
+$4$~\cite{Li4,Jaswal4}. For $d=10,12,16$ the listed examples have
+only paired contacts. Other packings at the same densities could
+still have unpaired contacts.
+
+\appendix
+\section{The HCP hull with six apices}\label{sec:hull}
+We return to the HCP parameters and notation of Section~\ref{sec:hcp}.
+All coordinates in the appendices are Euclidean. Put
+$c=5/6$ and $\kappa=\sqrt{1-c^2}=\sqrt{11}/6$.
+Direct scalar products give
+\begin{equation}\label{eq:dots}
+ \max_{v\in U}\langle w,v\rangle=c\quad(w\in W),\qquad
+ -c\le \langle w,w'\rangle\le\tfrac12\quad(w\ne w'\in W).
+\end{equation}
+For each $w$, exactly two $v\in U$ attain $c$ and the rest satisfy
+$\langle v,w\rangle\le1/2$.
+Set $p_w=qw$ and
+\begin{equation}\label{eq:H}
+ H=\conv\bigl(K\cup\{p_w:w\in W\}\bigr).
+\end{equation}
+\begin{proposition}\label{prop:hull-body}
+The body $H$ is contained in $P\cap B(0,q)$ and has diameter at most one. Its HCP placement therefore avoids distance one.
+\end{proposition}
+\begin{proof}
+The six apices lie strictly inside $P$, since $cq<a$. For $x\in K$ the cut with normal $-w$ gives $\langle x,w\rangle\ge-a$. Consequently
+\[
+ |x-p_w|^2\le R^2+2aq+q^2=1,\qquad
+ |p_w-p_{w'}|^2\le (2+2c)q^2=1.
+\]
+Points of $K$ are already at distance at most $2R=1$. For convex
+combinations $x=\sum_i s_i x_i$ and $y=\sum_j t_jy_j$, we have
+$|x-y|\le\sum_{ij}s_it_j|x_i-y_j|$. Thus convexification preserves the
+diameter bound. Since $K$ and the apices lie in the convex set
+$P\cap B(0,q)$, Lemma~\ref{lem:placement} applies to $H$.
+\end{proof}
+
+\subsection{Exact volume and a certified enclosure}
+The angle between distinct neighbour directions is at least $\pi/3$. Since $\beta:=\arccos(a/R)<\pi/6$, the twelve removed caps are disjoint. A cap of height $l$ on a sphere of radius $R$ has volume $\pi l^2(R-l/3)$, so
+\begin{equation}\label{eq:volK}
+ \vol(K)=\tfrac43\pi R^3-12\pi(R-a)^2\bigl(R-(R-a)/3\bigr)
+ =\pi(3a-4a^3-5/6).
+\end{equation}
+The midpoint of any two distinct apices lies inside $P$ and has norm
+at most $\sqrt3q/2<R$, so it lies in $\intr K$. Thus $H$ is the union of
+the six one-apex hulls, disjoint outside $K$. Indeed, in a convex
+combination containing two apices one can replace equal weights of the
+pair by weight on their midpoint, eliminating at least one apex. If a
+point outside $K$ belonged to two one-apex hulls, a plane strictly
+separating it from $K$ would also separate both apices from $K$, which
+is impossible for their midpoint. By HCP symmetry the contributions
+are equal, so write $\vol(H)=\vol(K)+6\Delta$.
+
+To compute $\Delta$, fix $w\in W$ and put $z=\langle n,w\rangle$ for
+a spherical normal $n$. No flat face of $K$ is visible from $qw$,
+because $qw\in\intr P$. Wherever $z>z_0:=R/q$, the cone from $qw$ to
+a visible spherical surface element has volume $R^2(qz-R)\,d\Omega/3$.
+To find the removed caps meeting the visible region, put
+$\alpha=\arccos c$ and $\theta=\arccos z_0$. The parameters give
+$0<\alpha-\beta<\theta$ and $\theta+\beta<\pi/3$. Thus precisely the
+two directions with $\langle v,w\rangle=c$ contribute. For either of
+them the azimuthal width of the removed region at level $z$ is
+$2\phi(z)$, where
+\[
+ z_1=\cos(\alpha-\beta),\qquad
+ \phi(z)=\arccos\!\left(\frac{a/R-cz}{\kappa\sqrt{1-z^2}}\right),\qquad z_0\le z\le z_1.
+\]
+Integration of the full visible cap, followed by subtraction of the two lenses, gives
+\begin{equation}\label{eq:delta}
+ \Delta=\frac{\pi R^2(q-R)^2}{3q}
+ -\frac{4R^2}{3}\int_{z_0}^{z_1}\phi(z)(qz-R)\,dz.
+\end{equation}
+This formula also gives a one-sided numerical check. The arccosine argument has derivative of the sign of $(a/R)z-c>0$ on the integration interval, so $\phi$ decreases. Divide $[z_0,z_1]$ into $10\,000$ equal intervals. On each interval $[x,y]$, upper and lower sums use $\phi(x)$ and $\phi(y)$, respectively, with the exact nonnegative weight $(y-x)(q(x+y)/2-R)$. Evaluating the two sums with outward-rounded interval arithmetic yields
+\begin{equation}\label{eq:hullcert}
+ 0.09903342587779798< d(H)<0.09903343609890079.
+\end{equation}
+We compute the enclosure~\eqref{eq:hullcert} using Arb at 192-bit precision. Numerical
+integration of~\eqref{eq:delta} gives $d(H)\approx0.09903343094478921$.
+
+\section{Twelve spherical caps outside the hull}
+\label{sec:fixed-caps}
+Before sweeping a whole family of balls, one can obtain a certified gain by
+adding just one ball in each of the six apex directions.  Set
+\[
+ t_0=\frac9{25},\qquad
+ r=1-\sqrt{q^2+t_0^2+2cqt_0},\qquad
+ F_0=\operatorname{conv}\!\left(H\cup
+        \bigcup_{w\in W}B(t_0w,r)\right).
+\]
+
+We use the interiors of the auxiliary balls for the volume lower bound.
+
+\begin{proposition}\label{prop:fixed-caps}
+The body $F_0$ is contained in $P\cap B(0,q)$, has diameter at most one, and satisfies $d(F_0)>0.0990344$.
+\end{proposition}
+\begin{proof}
+First we check the containment and diameter bounds. In fact, for $x\in K$, the cut with
+normal $-w$ gives $|x-t_0w|^2\le R^2+t_0^2+2at_0$.  Each apex
+is at distance at most $1-r$ from $t_0w$ because
+$w\cdot w'\ge-c$.  The remaining sufficient inequalities are
+\[
+ \sqrt{R^2+t_0^2+2at_0}+r<1,\quad
+ t_0\sqrt{2+2c}+2r<1,\quad ct_0+r<a,\quad t_0+r<q .
+\]
+The four positive margins exceed $0.0041,0.0025,0.0029,0.0082$,
+respectively, by direct substitution.  Thus convexification preserves
+both containment and the diameter bound.  The HCP placement rule
+therefore applies to $F_0$.
+
+We now exhibit twelve disjoint parts of the added balls which lie
+outside $H$.  Fix $w\in W$ and either of the two directions $v\in U$
+with $w\cdot v=c$.  Write
+\[
+ b=\sqrt{R^2-a^2},\quad
+ A=a-qc,\quad B=q\kappa-b,\quad N=\sqrt{A^2+B^2}.
+\]
+A unit vector normal to a common supporting plane at the apex
+and the rim of the $v$-cut is
+\[
+ z=\frac{w-cv}{\kappa},\qquad
+ n=\frac{Bv+Az}{N}=\alpha v+\beta w,\qquad
+ \alpha=\frac{B-Ac/\kappa}{N},\quad \beta=\frac{A}{\kappa N}.
+\]
+To see why this plane bounds $H$, put $y=av+bz$.  We have
+$|y|=R$.  Both coefficients of
+$n=(B-aA/b)v/N+Ay/(Nb)$ are positive, so $n\cdot x\le n\cdot y$
+for every $x\in K$.  But if $C=n\cdot w=(cB+\kappa A)/N$, then
+\[
+ n\cdot y=\frac{aB+bA}{N}=qC .
+\]
+Also $\alpha,\beta>0$, $v\cdot w'\le c$ and $w\cdot w'\le1$
+for all $w'\in W$, whence $n\cdot qw'\le qC$.  Since equality holds
+at $qw$, this proves $h_H(n)=qC$.
+
+The point $y$ lies on the rim of the $v$-cut. The twelve original caps
+have disjoint closures on the sphere, so $y\in K$.
+
+In $B^\circ(t_0w,r)$ the cap $n\cdot x>qC$ consequently lies
+outside $H$.  Its height and volume are
+\[
+ d_0=r-(q-t_0)C,\qquad V_{\rm cap}=\pi d_0^2(r-d_0/3).
+\]
+The six balls are pairwise disjoint because the angle between distinct
+apex directions is at least $\pi/3$ and $t_0>2r$. Within one ball the two cut
+directions satisfy $v_1\cdot v_2=1/2$, so their corresponding unit
+normals satisfy
+\[
+ n_1\cdot n_2=\eta=\tfrac12\alpha^2+2c\alpha\beta+\beta^2.
+\]
+Now $r-d_0>0$ and $(r-d_0)^2>r^2(1+\eta)/2$. The two caps are
+therefore disjoint, since a common point $x$ would satisfy
+$(x-t_0w)\cdot(n_1+n_2)>2(r-d_0)>r|n_1+n_2|$.
+
+Interval substitution in the radical formulas, with square roots
+bounded by squaring positive endpoints, gives the enclosures
+\[
+\begin{gathered}
+ A>0.0217,\quad B>0.0857,\quad Bb-Aa>0.0074,\quad
+ \alpha>0.5983,\quad\beta>0.4451,\\
+ 0.1540289<r<0.1540290,\qquad
+ 0.00092537<d_0<0.00092538,\\
+ (r-d_0)^2-r^2(1+\eta)/2>0.00183 .
+\end{gathered}
+\]
+In particular all twelve caps have positive volume.  Using
+$D<1.91391$, $\pi>3.14$ and $\sqrt2>1.41421$, we have
+\[
+ \frac{12\sqrt2}{D^3}\pi d_0^2(r-d_0/3)
+ >
+ \frac{12(1.41421)(3.14)(0.00092537)^2
+ (0.1540289-0.00092538/3)}{(1.91391)^3}
+ >10^{-6}.
+\]
+This calculation counts only the twelve disjoint caps. They contribute
+volume outside $H$ even where convexification hides their spherical
+faces, and $F_0$ may add volume elsewhere. Thus the HCP set with component $F_0$
+has density greater than $0.0990334+10^{-6}=0.0990344$.
+\end{proof}
+
+Figure~\ref{fig:caps}(a) shows the two caps on one auxiliary ball
+viewed along the bisector of their supporting normals. In the meridian
+section in panel~(b), the horizontal unit is the half-chord
+$\sqrt{2rd_0-d_0^2}$ and the vertical unit is the cap height $d_0$.
+
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.94\linewidth]{figures/fixed_caps.pdf}
+ \caption{Two disjoint caps on an auxiliary ball.}\label{fig:caps}
+\end{figure}
+
+\section{The swept-ball construction}\label{sec:sweeps}
+The six auxiliary balls can be replaced by a continuum of balls along each
+apex direction. For a prescribed centre $sw$ with $0\le s\le q$ and
+$w\in W$, the six apices determine the largest compatible radius
+\begin{equation}\label{eq:sweep-radius}
+ L(s):=\max_{v\in W}\|sw-qv\|=\sqrt{q^2+s^2+2cqs},
+ \qquad \rho(s):=1-L(s),\qquad c=\tfrac56.
+\end{equation}
+Indeed, the minimum of $\langle w,v\rangle$ over $v\in W$ is $-c$.
+A ball centred at $sw$ is within distance one of each apex at every one of
+its points exactly when its radius is at most $\rho(s)$. At $s=t_0=9/25$
+this gives the fixed auxiliary ball of the preceding construction. Define
+\begin{equation}\label{eq:swept-component}
+ E_w=\bigcup_{0\le s\le q}B(sw,\rho(s)),\qquad
+ G=\conv\!\left(K\cup\bigcup_{w\in W}E_w\right),\qquad F_*=G\cap P.
+\end{equation}
+Since $L(q)=1$, each sweep starts with $B(0,1-q)$ and ends at the single
+point $qw$. The final intersection is necessary because $1-q>a$ and the initial
+ball crosses the separating planes. In particular, the construction takes
+the convex hull \emph{before} clipping to $P$.
+
+\begin{proposition}\label{prop:sweep-body}
+Each $E_w$ is compact, convex, and contained in $B(0,q)$. The component
+$F_*$ has diameter at most one and is contained in $P\cap B(0,q)$.
+Consequently its periodic placement by the HCP rule avoids distance one
+when the interiors of the components are used.
+\end{proposition}
+\begin{proof}
+Write $\kappa=\sqrt{1-c^2}=\sqrt{11}/6$. The identities
+\[
+ \rho'(s)=-\frac{s+cq}{L(s)},\qquad
+ \rho''(s)=-\frac{q^2\kappa^2}{L(s)^3}<0
+\]
+show that $\rho$ is concave. A convex combination of points of two
+generating balls belongs to the ball at the corresponding convex
+combination of their centre parameters, so $E_w$ is convex. The map
+$(s,z)\mapsto sw+\rho(s)z$ from $[0,q]\times B(0,1)$ proves compactness.
+As $L(s)>s+cq$, the function $s+\rho(s)$ increases to $q$, giving the
+claimed containment for every generating ball.
+
+The individual radii in \eqref{eq:sweep-radius} were chosen using the
+apices. We must also check the distance between \emph{two moving balls}.
+Define $f(s,t)=\sqrt{s^2+t^2+2cst}$, so $\|sw-tv\|\le f(s,t)$ for
+$w,v\in W$. On $(0,q]^2$,
+\[
+ \frac{\partial^2 f}{\partial s\,\partial t}
+ =-\frac{(1-c^2)st}{(s^2+t^2+2cst)^{3/2}}\le0.
+\]
+Integration over $[s,q]\times[t,q]$ gives
+$f(s,t)+f(q,q)\le f(s,q)+f(q,t)$, also at $s=0$ or $t=0$ by continuity.
+Since $f(q,q)=1$ and $f(s,q)=L(s)$, this is exactly the estimate
+\begin{equation}\label{eq:sweep-compatible}
+ \|sw-tv\|+\rho(s)+\rho(t)\le1.
+\end{equation}
+For a point $x\in K$, the cut with normal $-w$ gives
+$\langle x,w\rangle\ge-a$. Thus $\|x-sw\|^2\le R^2+s^2+2as$.
+With $R=1/2$, $q^2=3/11$ and $a=7q/8$ one obtains
+\[
+ L(s)^2-(R^2+s^2+2as)=\frac{q(q-s)}{12}\ge0.
+\]
+Hence $\|x-sw\|+\rho(s)\le1$. Together with $\diam K\le1$, this bounds
+all pairs of generators of $G$. Convexification preserves both the
+diameter bound and containment in $B(0,q)$, and intersecting with $P$
+gives the two claimed properties of $F_*$. The HCP separation argument
+then applies without change.
+\end{proof}
+
+\subsection{The patches and their meridian}
+Figure~\ref{fig:meridian} shows the envelope traced by the generating
+balls. The grey semicircles represent the balls at $s=0.23$ and
+$s=0.39$. The dashed arc continues the initial sphere beneath the
+envelope. Both axes use the same scale.
+
+To describe the envelope, take a unit normal $n$ and put
+$m=\langle n,w\rangle$ and $m_1=\sqrt{(1+c)/2}=\sqrt{11/12}$.
+The support of a ball in the direction $n$ gives
+$h_{E_w}(n)=\max_{0\le s\le q}\{sm+\rho(s)\}$. The derivative of the
+maximized expression is $m-(s+cq)/L(s)$. The second term increases from
+$c$ to $m_1$. Solving for the unique maximizing $s$ gives
+\begin{equation}\label{eq:support}
+ h_{E_w}(n)=
+ \begin{cases}
+  1-q,&-1\le m\le c,\\
+  1-q\bigl(cm+\kappa\sqrt{1-m^2}\bigr),& c\le m\le m_1,\\
+  qm,&m_1\le m\le1.
+ \end{cases}
+\end{equation}
+The exposed point is $(1-q)n$ in the first range and $qw$ in the last.
+For $c<m<m_1$, it is
+\begin{equation}\label{eq:sweep-point}
+ p(n)=s_*(m)w+\rho(s_*(m))n,\qquad
+ s_*(m)=q\left(\frac{\kappa m}{\sqrt{1-m^2}}-c\right).
+\end{equation}
+
+Write $x=\xi w+y$, with $y\perp w$, and $\eta=\|y\|$. Set
+$r_{\rm in}=1-q$. In a meridian plane the upper profile of $E_w$ is
+\begin{equation}\label{eq:sweep-profile}
+ \psi(\xi)=\begin{cases}
+ \sqrt{r_{\rm in}^2-\xi^2},&-r_{\rm in}\le\xi\le cr_{\rm in},\\
+ \sqrt{1-(\xi+cq)^2}-q\kappa,&cr_{\rm in}\le\xi\le q.
+ \end{cases}
+\end{equation}
+Indeed, in the middle range of \eqref{eq:support}, the axial and radial
+coordinates of \eqref{eq:sweep-point} simplify to
+$(m-cq,\sqrt{1-m^2}-q\kappa)$. They run along the unit-circle arc
+\[
+ (\xi+cq)^2+(\eta+q\kappa)^2=1
+\]
+from $(cr_{\rm in},\kappa r_{\rm in})$ to $(q,0)$. At the first point
+this arc is tangent to the initial sphere. The solid is obtained by
+revolving $0\le\eta\le\psi(\xi)$ about the $\xi$-axis. Accordingly the
+new exposed part of an individual sweep is a portion of a spindle torus.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=10cm,y=10cm,>=stealth,font=\small]
+ \pgfmathsetmacro{\qval}{sqrt(3/11)}\pgfmathsetmacro{\initrad}{1-\qval}
+ \pgfmathsetmacro{\cval}{5/6}\pgfmathsetmacro{\kval}{sqrt(11)/6}
+ \pgfmathsetmacro{\joinx}{\cval*\initrad}\pgfmathsetmacro{\joiny}{\kval*\initrad}
+ \pgfmathsetmacro{\anginit}{acos(\cval)}\pgfmathsetmacro{\angtip}{acos(\qval*(1+\cval))}
+ \path[fill=sphereblue!6] (-\initrad,0) arc[start angle=180,end angle=\anginit,radius=\initrad]
+    arc[start angle=\anginit,end angle=\angtip,radius=1] --cycle;
+ \draw[sphereblue!60,dashed,thin] (\joinx,\joiny) arc[start angle=\anginit,end angle=0,radius=\initrad];
+ \foreach \s in {0.23,0.39}{
+   \pgfmathsetmacro{\rad}{1-sqrt(\qval*\qval+\s*\s+2*\cval*\qval*\s)}
+   \draw[gray!68,thin] (\s+\rad,0) arc[start angle=0,end angle=180,radius=\rad];
+   \fill[gray] (\s,0) circle[radius=.0018];}
+ \draw[->,black!55] (-.52,0)--(.58,0) node[right] {$\xi$};
+ \draw[->,black!55] (0,-.013)--(0,.515) node[above] {$\eta$};
+ \draw[sphereblue,line width=1.1pt] (-\initrad,0) arc[start angle=180,end angle=\anginit,radius=\initrad];
+ \draw[patchred,line width=1.4pt] (\joinx,\joiny) arc[start angle=\anginit,end angle=\angtip,radius=1];
+ \fill[patchred] (\joinx,\joiny) circle[radius=.003];
+ \fill[black] (\qval,0) circle[radius=.003];
+ \node[below] at (-\initrad,-.004) {$-r_{\rm in}$};\node[below] at (0,-.004) {$0$};
+ \node[below] at (\qval,-.004) {$q$};
+ \node[above,sphereblue] at (-.29,.455) {initial sphere};
+ \draw[patchred,<-] (.47,.164) -- (.535,.305) node[right,align=left] {unit-circle\\arc};
+\end{tikzpicture}
+\caption{Meridian of a single sweep $E_w$.}\label{fig:meridian}
+\end{figure}
+
+Formula~\eqref{eq:support} describes a single sweep $E_w$.
+Convexification and clipping can hide some patches and introduce
+connecting faces and planar cuts. In the mesh of $F_*$ in
+Figure~\ref{fig:swept}, green marks the exposed swept envelope,
+terracotta the connecting faces and ochre the planar cuts.
+
+\subsection{Why sweeping increases the volume strictly}
+\begin{proposition}\label{prop:sweep-strict}
+We have $F_0\subsetneq F_*$ and $\vol(F_0)<\vol(F_*)$.
+\end{proposition}
+\begin{proof}
+The generators of $F_0$ occur in \eqref{eq:swept-component} and lie in
+$P$, proving the inclusion. Fix $w\in W$ and choose $v\in U$ with
+$\langle v,w\rangle=c$. We exhibit an exposed point outside $F_0$ that
+survives the final clipping. Set
+\[
+ n=\frac{v+\tfrac34 w}{\|v+\tfrac34 w\|},\qquad
+ m=\langle n,w\rangle=\frac{19}{9\sqrt5},\qquad
+ \mu=\langle n,v\rangle=\frac{13}{6\sqrt5}.
+\]
+Since $\langle v,w'\rangle\le c$ and $\langle w,w'\rangle\le1$ for
+all $w'\in W$, the direction $w$ maximizes $\langle n,w'\rangle$.
+It follows that
+\[
+ h_{F_0}(n)=\max\{h_K(n),qm,t_0m+\rho(t_0)\}.
+\]
+For $E_w$ the unique maximum occurs at $s_*(m)=3q/4$ and gives
+$h_{E_w}(n)=1-q\mu$. Strict concavity yields both
+$h_{E_w}(n)>qm$ and $h_{E_w}(n)>t_0m+\rho(t_0)$, since $3q/4$ differs
+from $q$ and $t_0$.
+
+To bound the remaining term, retain just the cut with normal $v$ in the
+radius-$R$ ball. Since $R\mu>a$, its supporting point lies on that cut,
+so
+\[
+  h_K(n)\le a\mu+\sqrt{R^2-a^2}\sqrt{1-\mu^2}
+    =\frac{91q+\sqrt{29}}{48\sqrt5}<1-q\mu.
+\]
+The strict inequality is $195q+\sqrt{29}<48\sqrt5$. It follows, for
+example, from $q<0.5223$, $\sqrt{29}<5.39$, and $\sqrt5>2.236$,
+all verified by squaring.
+
+For every $u\in U$, the support of the entire ball at $s=3q/4$ in
+direction $u$ is at most
+\[
+ cs+\rho(s)=1+\tfrac58q-\tfrac{3\sqrt5}{4}q < a.
+\]
+The last inequality is equivalent to $4<q(1+3\sqrt5)$ and, after
+squaring and using $q^2=3/11$, to $19<9\sqrt5$. Thus $p(n)$ survives
+all twelve cuts. As $\langle n,p(n)\rangle>h_{F_0}(n)$ it belongs to
+$F_*\setminus F_0$. Both compact convex bodies have nonempty interior, so
+convex combinations of $p(n)$ with a sufficiently small interior ball
+of $F_0$ give positive volume strictly beyond the supporting plane of
+$F_0$. This proves the volume inequality.
+\end{proof}
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.96\linewidth]{figures/swept_patches.pdf}
+ \caption{The swept HCP body $F_*$ and a close-up of one apex.}\label{fig:swept}
+\end{figure}
+
+
+\section{Volume estimates for the swept body}\label{sec:mesh}
+Theorem~\ref{thm:hcp} gives the rigorous comparison
+\[
+ m_1(\R^3)\ \ge\ d(F_*)\ >\ d(F_0)\ >\ 0.0990344.
+\]
+To estimate the additional volume, one can sample the exposed points in~\eqref{eq:sweep-point}, form their convex hull together with samples of $K$, the apices and the initial ball, and clip the result to the twelve halfspaces. The clipped polyhedron includes the planar cut faces. The computation in Table~\ref{tab:estimates} pairs each swept mesh with a six-apex mesh using the same samples of the sphere and the cut rims. It subtracts the polyhedral six-apex volume and adds back the value of $\vol(H)$ from~\eqref{eq:delta}. When the two meshes retain identical spherical facets, their common approximation error cancels. The new patches, their rims and the floating-point hull calculations still introduce error.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{@{}rrrr@{}}\toprule
+Patch resolution & Sphere samples & Rim samples & Estimated $d(F_*)$ \\\midrule
+64  & 100\,000 & 2\,048 & 0.0990382763\\
+128 & 100\,000 & 2\,048 & 0.0990382978\\
+256 & 100\,000 & 2\,048 & 0.0990383030\\
+256 & 250\,000 & 4\,096 & 0.0990383029\\\bottomrule
+\end{tabular}
+\caption{Density estimates for $F_*$ from matched meshes.}\label{tab:estimates}
+\end{table}
+The estimates in Table~\ref{tab:estimates} stabilize as the resolution
+increases. They have no rigorous error enclosure and play no role in
+Theorem~\ref{thm:main}.
+
+The finest mesh gives $\vol(F_*)\approx0.49096570484$ and
+$d(F_*)\approx0.09903830$. Compared with the estimate
+$d(F_0)\approx0.0990366715$, the sweep appears to add about
+$1.63\times10^{-6}$ in density. Proposition~\ref{prop:sweep-strict}
+proves the sign of the gain. Certifying its magnitude would require
+a one-sided volume estimate for the new patches.
+
+\paragraph{Relation to diameter completion.}
+A diametrically complete Euclidean body has constant width~\cite{MS}.
+Here the opposite horizontal cuts restrict the width to at most $2a<1$.
+The circular meridian of a sweep recalls the spindle-torus pieces in
+Meissner polyhedra~\cite{Hynd}. Whether the swept hull is maximal
+under the HCP cuts remains open.
+
+
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{Croft} H. T. Croft, Incidence incidents, \emph{Eureka (Cambridge)} \textbf{30} (1967), 22--26.
+\bibitem{ACMVZ} G. Ambrus, A. Csisz\'arik, M. Matolcsi, D. Varga and P. Zs\'amboki, \href{https://arxiv.org/abs/2207.14179}{The density of planar sets avoiding unit distances}, arXiv:2207.14179, revised 2023.
+\bibitem{Fuk} L. Fukshansky, \href{https://arxiv.org/abs/0911.4106}{Revisiting the hexagonal lattice: on optimal lattice circle packing}, arXiv:0911.4106 (2009).
+\bibitem{Hales} T. Hales, \emph{Dense Sphere Packings: A Blueprint for Formal Proofs}, London Mathematical Society Lecture Note Series \textbf{400}, Cambridge University Press, 2012, Chapter~1.
+\bibitem{BPT} C. Bachoc, A. Passuello and A. Thiery, \href{https://arxiv.org/abs/1401.6140}{The density of sets avoiding distance 1 in Euclidean space}, arXiv:1401.6140, revised 2015.
+\bibitem{DOV} E. DeCorte, F. M. de Oliveira Filho and F. Vallentin, \href{https://doi.org/10.1007/s10107-020-01562-6}{Complete positivity and distance-avoiding sets}, \emph{Mathematical Programming} \textbf{191} (2022), 487--558.
+\bibitem{PC} M. S. Payne and D. Coulson, \href{https://oldsite.austms.org.au/Gazette/2007/May07/097TechCoulson.pdf}{A dense distance 1 excluding set in $\mathbb R^3$}, \emph{Australian Mathematical Society Gazette} \textbf{34} (2007), no.~2, 97--102.
+\bibitem{KRT} A. B. Kupavskii, A. M. Raigorodskii and M. V. Titova,
+\href{https://kupavskii.com/wp-content/uploads/2016/07/2012-Kupavskii-Raigorodskii-Titova-On-densest-sets-without-distance-one.pdf}{On densest sets without distance one in small-dimensional spaces},
+\emph{Proceedings of the Moscow Institute of Physics and Technology}
+\textbf{4} (2012), no.~1, 111--121 (in Russian).
+\bibitem{UC} \emph{Unpaired contacts in dense sphere packings},
+unpublished research note, 23 December 2026.
+\bibitem{LiB} Leaps in Bounds, \href{https://leapsinbounds.org/constants/}{Sphere packing densities},
+table of bounds, accessed 23 December 2026.
+\bibitem{Antipode} J. H. Conway and N. J. A. Sloane,
+\href{https://arxiv.org/abs/math/0207182}{The antipode construction for sphere packings},
+\emph{Inventiones Mathematicae} \textbf{123} (1996), 309--313.
+\bibitem{Chen} R. Chen, J. Hu, B. Li, L. Wang and T. Wu,
+\href{https://arxiv.org/abs/2505.02394}{New sphere packings from the antipode construction},
+arXiv:2505.02394 (2025).
+\bibitem{Viazovska} M. S. Viazovska,
+\href{https://doi.org/10.4007/annals.2017.185.3.7}{The sphere packing problem in dimension 8},
+\emph{Annals of Mathematics} \textbf{185} (2017), 991--1015.
+\bibitem{CKMRV} H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska,
+\href{https://doi.org/10.4007/annals.2017.185.3.8}{The sphere packing problem in dimension 24},
+\emph{Annals of Mathematics} \textbf{185} (2017), 1017--1033.
+\bibitem{Li4} K. Li, \href{https://hexagonmath.org/pdf/2612.02146v1}{The sphere packing problem in dimension 4},
+preprint, Hexagon 2612.02146v1 (2026).
+\bibitem{Jaswal4} M. Jaswal, \href{https://hexagonmath.org/pdf/2612.02584v1}{The sphere packing problem in dimension 4},
+preprint, Hexagon 2612.02584v1 (2026).
+\bibitem{MS} J. P. Moreno and R. Schneider, \href{https://doi.org/10.1007/s00454-011-9393-1}{Structure of the space of diametrically complete sets in a Minkowski space}, \emph{Discrete \& Computational Geometry} \textbf{48} (2012), 467--486.
+\bibitem{Hynd} R. Hynd, \href{https://doi.org/10.1007/s10711-024-00933-z}{The density of Meissner polyhedra}, \emph{Geometriae Dedicata} \textbf{218} (2024), article 89.
+\end{thebibliography}
+\endgroup
+\end{document}

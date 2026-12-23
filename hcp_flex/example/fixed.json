@@ -1,0 +1,22 @@
+{
+  "valid": true,
+  "strict_lower_bound": "0.099445905018691",
+  "rational_density_lower_bound": "53390215190624805008705219/536876960198509115229219840",
+  "beats_v2": true,
+  "fixed_v2_geometry_bound": "0.099445727592794",
+  "point_count": 67083,
+  "triangles": 134162,
+  "determinant_sum": "53390215190624805008705219",
+  "degree_one_ray": [
+    104729,
+    130363,
+    155921
+  ],
+  "pair_mode": "integer tree",
+  "leaf_evaluations_including_padding": 16288000,
+  "horizontal_spacing": "59818149/31250000",
+  "layer_height": "9768269/6250000",
+  "tilt_parameter": "183503419/1000000000",
+  "denominator": 500000000,
+  "certificate_sha256": "3e4dec385e2ac122072686d8629458f6db54c3685b335ce5bbfbc08b8cacb09e"
+}
